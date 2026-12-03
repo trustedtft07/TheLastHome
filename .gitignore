@@ -1,0 +1,49 @@
+# Unity generated folders
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+MemoryCaptures/
+Recordings/
+
+# Editor build/utility scripts
+Assets/Editor/
+Assets/Editor.meta
+
+# IDE & build artifacts
+.vs/
+.vscode/
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+build_*.log
+
+# Environment & credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.cer
+*.pfx
+*.keystore
+credentials.json
+service-account*.json
+
+# OS files
+.DS_Store
+Thumbs.db
