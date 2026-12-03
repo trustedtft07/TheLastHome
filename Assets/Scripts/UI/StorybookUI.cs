@@ -39,7 +39,16 @@ namespace TheLastHome
 
         public static void EnsureEventSystem()
         {
-            if (Object.FindObjectOfType<EventSystem>() != null) return;
+            EventSystem existing = Object.FindObjectOfType<EventSystem>();
+            if (existing != null)
+            {
+                if (!existing.enabled) existing.enabled = true;
+                if (existing.GetComponent<BaseInputModule>() == null)
+                {
+                    existing.gameObject.AddComponent<StandaloneInputModule>();
+                }
+                return;
+            }
 
             GameObject esGo = new GameObject("EventSystem");
             esGo.AddComponent<EventSystem>();

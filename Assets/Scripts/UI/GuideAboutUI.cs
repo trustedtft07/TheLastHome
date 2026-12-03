@@ -19,6 +19,10 @@ namespace TheLastHome
                 return;
             }
             instance = this;
+            if (transform.parent != null)
+            {
+                transform.SetParent(null, false);
+            }
             DontDestroyOnLoad(gameObject);
             EnsureUI();
         }
@@ -37,6 +41,7 @@ namespace TheLastHome
         public static void OpenMenu()
         {
             EnsureInstance();
+            StorybookUI.EnsureEventSystem();
             SettingsUI.CloseMenu();
             ShowMenu = true;
             instance.RefreshVisibility();
@@ -68,9 +73,9 @@ namespace TheLastHome
 
         private void EnsureUI()
         {
+            StorybookUI.EnsureEventSystem();
             if (view != null) return;
 
-            StorybookUI.EnsureEventSystem();
             GameObject prefab = Resources.Load<GameObject>(PrefabResourcePath);
             if (prefab == null)
             {

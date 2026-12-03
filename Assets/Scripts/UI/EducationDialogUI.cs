@@ -33,6 +33,11 @@ namespace TheLastHome
                 return;
             }
             instance = this;
+            // DontDestroyOnLoad only works on root GameObjects; scenes may place this under a System parent.
+            if (transform.parent != null)
+            {
+                transform.SetParent(null, false);
+            }
             DontDestroyOnLoad(gameObject);
             EnsureUI();
         }
@@ -102,9 +107,9 @@ namespace TheLastHome
 
         private void EnsureUI()
         {
+            StorybookUI.EnsureEventSystem();
             if (view != null) return;
 
-            StorybookUI.EnsureEventSystem();
             GameObject prefab = Resources.Load<GameObject>(PrefabResourcePath);
             if (prefab == null)
             {
@@ -126,6 +131,11 @@ namespace TheLastHome
             {
                 view.boxAdvanceButton.onClick.RemoveAllListeners();
                 view.boxAdvanceButton.onClick.AddListener(HandleAdvanceInput);
+                // Let the full-screen backdrop handle clicks when present so minor drags off the panel edge still advance.
+                if (view.backdropAdvanceButton != null && view.boxAdvanceButton.targetGraphic != null)
+                {
+                    view.boxAdvanceButton.targetGraphic.raycastTarget = false;
+                }
             }
             if (view.rootContainer != null)
             {

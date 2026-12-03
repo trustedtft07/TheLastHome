@@ -25,6 +25,8 @@ namespace TheLastHome
 
         private void Start()
         {
+            StorybookUI.EnsureEventSystem();
+
             if (nextButtonObject == null) nextButtonObject = GameObject.Find("tombol lanjutkan");
             if (nextButtonObject != null)
             {
