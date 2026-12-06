@@ -10,7 +10,7 @@ namespace TheLastHome
     {
         private const string PrefabResourcePath = "UI/Prefabs/VNDialogueUI";
         private const float TypingInterval = 0.018f;
-        private const int MaxCharsPerPage = 330;
+        private const int MaxCharsPerPage = 270;
 
         private static EducationDialogUI instance;
 
