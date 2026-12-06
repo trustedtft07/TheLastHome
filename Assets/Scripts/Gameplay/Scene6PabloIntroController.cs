@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace TheLastHome
 {
@@ -50,7 +51,17 @@ namespace TheLastHome
                 }
             }
 
-            StartCoroutine(BeginDialogueRoutine());
+            if (SceneStoryProgress.IsDialogueSeen(SceneManager.GetActiveScene().name) &&
+                customLines != null &&
+                customLines.Length > 0)
+            {
+                currentLineIndex = customLines.Length - 1;
+                CompleteCurrentLine(instantNext: true);
+            }
+            else
+            {
+                StartCoroutine(BeginDialogueRoutine());
+            }
         }
 
         private void Update()
@@ -130,7 +141,7 @@ namespace TheLastHome
             CompleteCurrentLine();
         }
 
-        private void CompleteCurrentLine()
+        private void CompleteCurrentLine(bool instantNext = false)
         {
             if (typingCoroutine != null)
             {
@@ -141,13 +152,18 @@ namespace TheLastHome
             isTyping = false;
             isSpeaking = false;
             dialogueView.bodyText.text = customLines[currentLineIndex];
+            if (dialogueView.pageCounterText != null)
+            {
+                dialogueView.pageCounterText.text = $"{currentLineIndex + 1} / {customLines.Length}";
+            }
 
             bool isLast = currentLineIndex >= customLines.Length - 1;
             if (isLast)
             {
                 finishedAllLines = true;
-                dialogueView.SetAdvanceCue(true, dialogueView.replayPromptText);
-                RevealNextButton();
+                SceneStoryProgress.MarkDialogueSeen(SceneManager.GetActiveScene().name);
+                dialogueView.SetAdvanceCue(false);
+                RevealNextButton(instantNext);
             }
             else
             {
@@ -166,20 +182,23 @@ namespace TheLastHome
                 return;
             }
 
-            if (finishedAllLines)
-            {
-                ShowLine(0);
-            }
-            else if (currentLineIndex < customLines.Length - 1)
+            if (!finishedAllLines && currentLineIndex < customLines.Length - 1)
             {
                 ShowLine(currentLineIndex + 1);
             }
         }
 
-        private void RevealNextButton()
+        private void RevealNextButton(bool instant = false)
         {
             if (nextButtonShown || nextButtonObject == null) return;
             nextButtonShown = true;
+
+            if (instant)
+            {
+                StorybookUI.RevealObjectImmediate(nextButtonObject, nextButtonBaseScale);
+                return;
+            }
+
             StartCoroutine(RevealNextButtonRoutine());
         }
 

@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.Rendering;
 using UnityEngine.UI;
 
 namespace TheLastHome
@@ -29,7 +30,6 @@ namespace TheLastHome
         public static bool IsModalOpen =>
             EducationDialogUI.IsDialogOpen ||
             IsOverlayMenuOpen ||
-            Scene4ClueManager.IsCompletionModalOpen ||
             Scene9QuizController.IsModalOpen;
 
         public static Sprite LoadSprite(string resourcePath)
@@ -100,6 +100,80 @@ namespace TheLastHome
             {
                 label.color = completed ? InkIvory : ChipIdleInk;
             }
+        }
+
+        public static SpriteRenderer AttachWhiteDropShadow(
+            SpriteRenderer target,
+            string childName,
+            out Material runtimeMaterial,
+            float worldOffset = 0.036f)
+        {
+            runtimeMaterial = null;
+            if (target == null || target.sprite == null) return null;
+
+            GameObject shadowGo = new GameObject(childName);
+            shadowGo.transform.SetParent(target.transform, false);
+
+            Vector3 parentScale = target.transform.lossyScale;
+            float sx = Mathf.Max(0.01f, Mathf.Abs(parentScale.x));
+            float sy = Mathf.Max(0.01f, Mathf.Abs(parentScale.y));
+            shadowGo.transform.localPosition = new Vector3(worldOffset / sx, -worldOffset / sy, 0.001f);
+            shadowGo.transform.localScale = Vector3.one;
+
+            // Isolate internal shadow/sprite sorting inside a SortingGroup so scene sortingOrder stays untouched.
+            SortingGroup group = target.GetComponent<SortingGroup>() ?? target.gameObject.AddComponent<SortingGroup>();
+            group.sortingLayerID = target.sortingLayerID;
+            group.sortingOrder = target.sortingOrder;
+            target.sortingOrder = 1;
+
+            SpriteRenderer shadowSr = shadowGo.AddComponent<SpriteRenderer>();
+            shadowSr.sprite = target.sprite;
+            shadowSr.flipX = target.flipX;
+            shadowSr.flipY = target.flipY;
+            shadowSr.sortingLayerID = target.sortingLayerID;
+            shadowSr.sortingOrder = 0;
+
+            Material shadowMat = Resources.Load<Material>("Materials/ClueWhiteShadow");
+            if (shadowMat == null)
+            {
+                Shader shader = Shader.Find("Custom/ClueWhiteShadow");
+                if (shader != null)
+                {
+                    runtimeMaterial = new Material(shader);
+                    shadowMat = runtimeMaterial;
+                }
+            }
+
+            if (shadowMat != null)
+            {
+                shadowSr.sharedMaterial = shadowMat;
+                MaterialPropertyBlock props = new MaterialPropertyBlock();
+                shadowSr.GetPropertyBlock(props);
+                props.SetFloat("_Softness", Mathf.Clamp(target.sprite.rect.width * 0.007f, 3.2f, 9.0f));
+                shadowSr.SetPropertyBlock(props);
+            }
+
+            shadowSr.color = new Color(1f, 1f, 1f, 0.36f);
+            return shadowSr;
+        }
+
+        public static void RevealObjectImmediate(GameObject target, Vector3 baseScale)
+        {
+            if (target == null) return;
+            SimpleButtonTrigger trigger = target.GetComponent<SimpleButtonTrigger>();
+            if (trigger != null) trigger.SetBaseScale(baseScale);
+            target.transform.localScale = baseScale;
+            target.SetActive(true);
+        }
+
+        public static void UpdateWhiteDropShadow(SpriteRenderer shadowSr, bool visible, float phaseOffset)
+        {
+            if (shadowSr == null) return;
+            shadowSr.enabled = visible;
+            if (!visible) return;
+
+            float wave = (Mathf.Sin((Time.time + phaseOffset) * 2.6f) + 1f) * 0.5f;
+            shadowSr.color = new Color(1f, 1f, 1f, Mathf.Lerp(0.26f, 0.48f, wave));
         }
 
         private static Color MultiplyTint(Color baseCol, Color targetCol)

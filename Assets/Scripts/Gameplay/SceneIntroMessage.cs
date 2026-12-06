@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace TheLastHome
 {
@@ -12,6 +13,13 @@ namespace TheLastHome
 
         private IEnumerator Start()
         {
+            string sceneName = SceneManager.GetActiveScene().name;
+            if (SceneStoryProgress.IsIntroRead(sceneName))
+            {
+                SceneStoryProgress.NotifyIntroClosed();
+                yield break;
+            }
+
             float wait = Mathf.Min(delaySeconds, 0.05f);
             if (wait > 0f) yield return new WaitForSeconds(wait);
             else yield return null;
@@ -22,7 +30,11 @@ namespace TheLastHome
                 yield break;
             }
 
-            EducationDialogUI.ShowDialog(introTitle, introMessage, SceneStoryProgress.NotifyIntroClosed);
+            EducationDialogUI.ShowDialog(introTitle, introMessage, () =>
+            {
+                SceneStoryProgress.MarkIntroRead(sceneName);
+                SceneStoryProgress.NotifyIntroClosed();
+            });
         }
     }
 }

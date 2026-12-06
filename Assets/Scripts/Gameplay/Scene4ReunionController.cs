@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace TheLastHome
 {
@@ -48,17 +49,21 @@ namespace TheLastHome
 
         private IEnumerator ReunionRoutine()
         {
+            string sceneName = SceneManager.GetActiveScene().name;
+            bool alreadySeen = SceneStoryProgress.IsReunionSeen(sceneName);
+            if (alreadySeen) RevealNextButton();
+
             yield return new WaitForSeconds(0.4f);
 
             if (huggingPairObject == null)
             {
-                ShowReunionMessage();
+                if (!alreadySeen) ShowReunionMessage();
                 yield break;
             }
 
             Vector3 baseScale = huggingPairObject.transform.localScale;
             float hugTime = 0f;
-            bool dialogShown = false;
+            bool dialogShown = alreadySeen;
 
             while (true)
             {
@@ -161,7 +166,12 @@ namespace TheLastHome
                 RevealNextButton();
                 return;
             }
-            EducationDialogUI.ShowDialog(reunionTitle, reunionMessage, RevealNextButton);
+            string sceneName = SceneManager.GetActiveScene().name;
+            EducationDialogUI.ShowDialog(reunionTitle, reunionMessage, () =>
+            {
+                SceneStoryProgress.MarkReunionSeen(sceneName);
+                RevealNextButton();
+            });
         }
 
         private void RevealNextButton()

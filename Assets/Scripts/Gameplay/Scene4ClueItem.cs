@@ -43,7 +43,23 @@ namespace TheLastHome
                 box.size *= 1.35f;
             }
 
+            if (SceneStoryProgress.IsClueDiscovered(clueType.ToString()))
+            {
+                isDiscovered = true;
+                ApplyDiscoveredVisual();
+                return;
+            }
+
             CreateHintDropShadow();
+        }
+
+        private void ApplyDiscoveredVisual()
+        {
+            SpriteRenderer sr = GetComponent<SpriteRenderer>();
+            if (sr != null)
+            {
+                sr.color = new Color(sr.color.r * 0.7f, sr.color.g * 0.9f, sr.color.b * 0.7f, 0.85f);
+            }
         }
 
         private void OnDestroy()
@@ -57,49 +73,7 @@ namespace TheLastHome
         private void CreateHintDropShadow()
         {
             SpriteRenderer sr = GetComponent<SpriteRenderer>();
-            if (sr == null || sr.sprite == null) return;
-
-            GameObject shadowGo = new GameObject("ClueHintShadow");
-            shadowGo.transform.SetParent(transform, false);
-
-            Vector3 parentScale = transform.lossyScale;
-            float sx = Mathf.Max(0.01f, Mathf.Abs(parentScale.x));
-            float sy = Mathf.Max(0.01f, Mathf.Abs(parentScale.y));
-            // Keep the white drop shadow thin and uniform in world space across scaled sprites.
-            shadowGo.transform.localPosition = new Vector3(0.036f / sx, -0.036f / sy, 0.001f);
-            shadowGo.transform.localScale = Vector3.one;
-
-            int baseOrder = sr.sortingOrder;
-            sr.sortingOrder = baseOrder + 1;
-
-            hintShadowRenderer = shadowGo.AddComponent<SpriteRenderer>();
-            hintShadowRenderer.sprite = sr.sprite;
-            hintShadowRenderer.flipX = sr.flipX;
-            hintShadowRenderer.flipY = sr.flipY;
-            hintShadowRenderer.sortingLayerID = sr.sortingLayerID;
-            hintShadowRenderer.sortingOrder = baseOrder;
-
-            Material shadowMat = Resources.Load<Material>("Materials/ClueWhiteShadow");
-            if (shadowMat == null)
-            {
-                Shader shader = Shader.Find("Custom/ClueWhiteShadow");
-                if (shader != null)
-                {
-                    runtimeShadowMaterial = new Material(shader);
-                    shadowMat = runtimeShadowMaterial;
-                }
-            }
-
-            if (shadowMat != null)
-            {
-                hintShadowRenderer.sharedMaterial = shadowMat;
-                MaterialPropertyBlock props = new MaterialPropertyBlock();
-                hintShadowRenderer.GetPropertyBlock(props);
-                props.SetFloat("_Softness", Mathf.Clamp(sr.sprite.rect.width * 0.007f, 3.2f, 9.0f));
-                hintShadowRenderer.SetPropertyBlock(props);
-            }
-
-            hintShadowRenderer.color = new Color(1f, 1f, 1f, 0.36f);
+            hintShadowRenderer = StorybookUI.AttachWhiteDropShadow(sr, "ClueHintShadow", out runtimeShadowMaterial);
         }
 
         private void Update()
@@ -110,16 +84,8 @@ namespace TheLastHome
                 transform.localScale = initialScale * (1f + pulse);
             }
 
-            if (hintShadowRenderer != null)
-            {
-                bool showShadow = !isDiscovered && !EducationDialogUI.IsDialogOpen && !StorybookUI.IsOverlayMenuOpen && !Scene4ClueManager.IsCompletionModalOpen;
-                hintShadowRenderer.enabled = showShadow;
-                if (showShadow)
-                {
-                    float wave = (Mathf.Sin((Time.time + pulseOffset) * 2.6f) + 1f) * 0.5f;
-                    hintShadowRenderer.color = new Color(1f, 1f, 1f, Mathf.Lerp(0.26f, 0.48f, wave));
-                }
-            }
+            bool showShadow = !isDiscovered && !EducationDialogUI.IsDialogOpen && !StorybookUI.IsOverlayMenuOpen;
+            StorybookUI.UpdateWhiteDropShadow(hintShadowRenderer, showShadow, pulseOffset);
         }
 
         private void OnMouseEnter()
@@ -140,13 +106,10 @@ namespace TheLastHome
             if (!isReacting) StartCoroutine(ClickBounceAnimation());
 
             isDiscovered = true;
+            SceneStoryProgress.MarkClueDiscovered(clueType.ToString());
             if (hintShadowRenderer != null) hintShadowRenderer.enabled = false;
 
-            SpriteRenderer sr = GetComponent<SpriteRenderer>();
-            if (sr != null)
-            {
-                sr.color = new Color(sr.color.r * 0.7f, sr.color.g * 0.9f, sr.color.b * 0.7f, 0.85f);
-            }
+            ApplyDiscoveredVisual();
 
             if (Scene4ClueManager.Instance != null)
             {
@@ -166,7 +129,6 @@ namespace TheLastHome
         {
             return EducationDialogUI.IsDialogOpen ||
                    StorybookUI.IsOverlayMenuOpen ||
-                   Scene4ClueManager.IsCompletionModalOpen ||
                    StorybookUI.IsPointerOverUI();
         }
 

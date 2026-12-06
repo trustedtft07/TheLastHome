@@ -1,6 +1,5 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace TheLastHome
@@ -29,26 +28,20 @@ namespace TheLastHome
 
         public GameObject statusBannerPanel;
         public Text statusBannerText;
-        public GameObject completionModal;
-        public Button btnCloseModal;
-        public Button btnContinueReunion;
 
         [Header("Template Teks UI")]
         public string progressTitleFormat = "Petunjuk Ibu Prisbim: {0} / 3";
         public string completeTitleText = "Semua Petunjuk Ditemukan (3 / 3)";
-        public string progressHintText = "Cari & ketuk 3 objek berkilau di sekitar hutan";
-        public string completeHintText = "Semua petunjuk terkumpul. Lanjut bertemu Ibu!";
+        public string progressHintText = "Cari & ketuk 3 objek petunjuk di sekitar hutan";
+        public string completeHintText = "Semua petunjuk terkumpul. Tekan Lanjutkan untuk bertemu Ibu!";
         public string foundBannerFormat = "Petunjuk ditemukan: {0} / 3. Terus cari jejak lainnya.";
 
         [Header("Referensi Tombol Lanjut Scene 5")]
         public GameObject continueButton;
-        public string nextSceneName = "Scene 5";
 
         private Coroutine bannerCoroutine;
         private bool completionTriggered = false;
-        private int completionOpenedFrame = -1;
 
-        public static bool IsCompletionModalOpen => Instance != null && Instance.completionModal != null && Instance.completionModal.activeSelf;
         public int TotalFound => (clueAppleFound ? 1 : 0) + (clueBranchFound ? 1 : 0) + (clueFootprintFound ? 1 : 0);
 
         private void Awake()
@@ -65,38 +58,16 @@ namespace TheLastHome
         {
             StorybookUI.EnsureEventSystem();
 
-            if (continueButton == null) continueButton = GameObject.Find("tombol lanjutkan");
-            if (continueButton != null) continueButton.SetActive(false);
-            if (statusBannerPanel != null) statusBannerPanel.SetActive(false);
-            if (completionModal != null) completionModal.SetActive(false);
+            clueAppleFound |= SceneStoryProgress.IsClueDiscovered("Buah");
+            clueBranchFound |= SceneStoryProgress.IsClueDiscovered("CabangPohon");
+            clueFootprintFound |= SceneStoryProgress.IsClueDiscovered("JejakKaki");
 
-            if (btnCloseModal != null)
-            {
-                btnCloseModal.onClick.RemoveAllListeners();
-                btnCloseModal.onClick.AddListener(() =>
-                {
-                    if (completionModal != null) completionModal.SetActive(false);
-                });
-            }
-            if (btnContinueReunion != null)
-            {
-                btnContinueReunion.onClick.RemoveAllListeners();
-                btnContinueReunion.onClick.AddListener(OnClickContinueToNextScene);
-            }
+            if (continueButton == null) continueButton = GameObject.Find("tombol lanjutkan");
+            if (continueButton != null) continueButton.SetActive(TotalFound >= 3);
+            if (TotalFound >= 3) completionTriggered = true;
+            if (statusBannerPanel != null) statusBannerPanel.SetActive(false);
 
             UpdateHUD();
-        }
-
-        private void Update()
-        {
-            if (completionModal != null &&
-                completionModal.activeSelf &&
-                !StorybookUI.IsOverlayMenuOpen &&
-                Time.frameCount != completionOpenedFrame &&
-                Input.GetKeyDown(KeyCode.Escape))
-            {
-                completionModal.SetActive(false);
-            }
         }
 
         public void RegisterClue(string clueType)
@@ -129,9 +100,7 @@ namespace TheLastHome
             if (TotalFound < 3 || completionTriggered) return;
 
             completionTriggered = true;
-            completionOpenedFrame = Time.frameCount;
             if (continueButton != null) continueButton.SetActive(true);
-            if (completionModal != null) completionModal.SetActive(true);
         }
 
         private void UpdateHUD()
@@ -176,11 +145,6 @@ namespace TheLastHome
         {
             yield return new WaitForSeconds(3.2f);
             if (statusBannerPanel != null) statusBannerPanel.SetActive(false);
-        }
-
-        public void OnClickContinueToNextScene()
-        {
-            SceneManager.LoadScene(nextSceneName);
         }
     }
 }

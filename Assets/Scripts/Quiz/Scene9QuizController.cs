@@ -150,7 +150,17 @@ namespace TheLastHome
             BindNav(btnBackToIntro, previousSceneName);
             BindNav(btnStartQuestions, nextSceneName);
             BindNav(btnFeedbackNext, nextSceneName);
-            BindNav(btnReturnHome, storyStartSceneName);
+
+            if (btnReturnHome != null && !string.IsNullOrEmpty(storyStartSceneName))
+            {
+                btnReturnHome.onClick.RemoveAllListeners();
+                btnReturnHome.onClick.AddListener(() =>
+                {
+                    ResetSharedScore();
+                    SceneStoryProgress.ResetProgress();
+                    SceneManager.LoadScene(storyStartSceneName);
+                });
+            }
 
             if (btnOpenScoringInfo != null)
             {

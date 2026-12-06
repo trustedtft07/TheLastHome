@@ -29,6 +29,8 @@ namespace TheLastHome
         private Vector3 initialPos;
         private bool isReacting = false;
         private float randomOffset;
+        private SpriteRenderer hintShadowRenderer;
+        private Material runtimeShadowMaterial;
 
         public string TopicKey => type.ToString();
 
@@ -83,13 +85,27 @@ namespace TheLastHome
                     col.size *= 1.15f;
                 }
             }
+
+            hintShadowRenderer = StorybookUI.AttachWhiteDropShadow(sr, "InteractiveHintShadow", out runtimeShadowMaterial);
+        }
+
+        private void OnDestroy()
+        {
+            if (runtimeShadowMaterial != null)
+            {
+                Destroy(runtimeShadowMaterial);
+            }
         }
 
         private void Update()
         {
+            bool topicRead = SceneStoryProgress.IsTopicRead(TopicKey);
+            bool showShadow = !topicRead && !EducationDialogUI.IsDialogOpen && !StorybookUI.IsOverlayMenuOpen;
+            StorybookUI.UpdateWhiteDropShadow(hintShadowRenderer, showShadow, randomOffset);
+
             if (!showPulseHint || isReacting) return;
 
-            if (SceneStoryProgress.IsTopicRead(TopicKey))
+            if (topicRead)
             {
                 transform.localScale = Vector3.Lerp(transform.localScale, initialScale, Time.deltaTime * 6f);
                 if (type == ObjectType.Buah)
@@ -114,13 +130,14 @@ namespace TheLastHome
 
         private void OnMouseEnter()
         {
+            if (SceneStoryProgress.IsTopicRead(TopicKey)) return;
             if (EducationDialogUI.IsDialogOpen || StorybookUI.IsOverlayMenuOpen || StorybookUI.IsPointerOverUI()) return;
             if (showPulseHint && !isReacting) transform.localScale = initialScale * 1.1f;
         }
 
         private void OnMouseExit()
         {
-            if (showPulseHint && !isReacting) transform.localScale = initialScale;
+            if (!isReacting) transform.localScale = initialScale;
         }
 
         private void OnMouseDown()
@@ -131,6 +148,7 @@ namespace TheLastHome
 
         public void TriggerInteraction()
         {
+            if (SceneStoryProgress.IsTopicRead(TopicKey)) return;
             if (EducationDialogUI.IsDialogOpen || StorybookUI.IsOverlayMenuOpen) return;
             if (showPulseHint && !isReacting) StartCoroutine(BounceReaction());
 

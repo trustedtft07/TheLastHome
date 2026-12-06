@@ -25,6 +25,12 @@ namespace TheLastHome
         private readonly List<TopicEntry> topics = new List<TopicEntry>();
         private readonly Dictionary<string, TopicEntry> topicByKey = new Dictionary<string, TopicEntry>();
 
+        private static readonly HashSet<string> ReadIntros = new HashSet<string>();
+        private static readonly HashSet<string> ReadSceneTopics = new HashSet<string>();
+        private static readonly HashSet<string> DiscoveredClues = new HashSet<string>();
+        private static readonly HashSet<string> SeenReunions = new HashSet<string>();
+        private static readonly HashSet<string> SeenDialogues = new HashSet<string>();
+
         private ExplorationTrackerView view;
         private GameObject nextButtonObject;
         private Vector3 nextButtonBaseScale = Vector3.one;
@@ -35,10 +41,54 @@ namespace TheLastHome
         private bool introRead = false;
         private bool isActiveInScene = false;
 
+        private static string CurrentSceneKey => SceneManager.GetActiveScene().name;
+
+        public static void ResetProgress()
+        {
+            ReadIntros.Clear();
+            ReadSceneTopics.Clear();
+            DiscoveredClues.Clear();
+            SeenReunions.Clear();
+            SeenDialogues.Clear();
+        }
+
+        public static bool IsIntroRead(string sceneName) =>
+            !string.IsNullOrEmpty(sceneName) && ReadIntros.Contains(sceneName);
+
+        public static void MarkIntroRead(string sceneName)
+        {
+            if (!string.IsNullOrEmpty(sceneName)) ReadIntros.Add(sceneName);
+        }
+
+        public static bool IsClueDiscovered(string clueKey) =>
+            !string.IsNullOrEmpty(clueKey) && DiscoveredClues.Contains($"{CurrentSceneKey}:{clueKey}");
+
+        public static void MarkClueDiscovered(string clueKey)
+        {
+            if (!string.IsNullOrEmpty(clueKey)) DiscoveredClues.Add($"{CurrentSceneKey}:{clueKey}");
+        }
+
+        public static bool IsReunionSeen(string sceneName) =>
+            !string.IsNullOrEmpty(sceneName) && SeenReunions.Contains(sceneName);
+
+        public static void MarkReunionSeen(string sceneName)
+        {
+            if (!string.IsNullOrEmpty(sceneName)) SeenReunions.Add(sceneName);
+        }
+
+        public static bool IsDialogueSeen(string sceneName) =>
+            !string.IsNullOrEmpty(sceneName) && SeenDialogues.Contains(sceneName);
+
+        public static void MarkDialogueSeen(string sceneName)
+        {
+            if (!string.IsNullOrEmpty(sceneName)) SeenDialogues.Add(sceneName);
+        }
+
         public static bool IsTopicRead(string key)
         {
+            if (string.IsNullOrEmpty(key)) return false;
+            if (ReadSceneTopics.Contains($"{CurrentSceneKey}:{key}")) return true;
             return instance != null &&
-                   !string.IsNullOrEmpty(key) &&
                    instance.topicByKey.TryGetValue(key, out TopicEntry entry) &&
                    entry.isRead;
         }
@@ -47,13 +97,16 @@ namespace TheLastHome
         {
             if (instance == null || !instance.isActiveInScene) return;
             instance.introRead = true;
-            instance.TryUnlockContinueButton();
+            instance.TryUnlockContinueButton(instant: IsIntroRead(CurrentSceneKey) && instance.AreAllTopicsRead());
         }
 
         public static void MarkTopicRead(string key)
         {
+            if (string.IsNullOrEmpty(key)) return;
+            ReadSceneTopics.Add($"{CurrentSceneKey}:{key}");
+
             if (instance == null || !instance.isActiveInScene) return;
-            if (string.IsNullOrEmpty(key) || !instance.topicByKey.TryGetValue(key, out TopicEntry entry)) return;
+            if (!instance.topicByKey.TryGetValue(key, out TopicEntry entry)) return;
             if (entry.isRead) return;
 
             entry.isRead = true;
@@ -135,7 +188,7 @@ namespace TheLastHome
             if (found == null || found.Length == 0) yield break;
 
             SceneIntroMessage intro = FindObjectOfType<SceneIntroMessage>();
-            introRead = intro == null || !intro.isActiveAndEnabled;
+            introRead = intro == null || !intro.isActiveAndEnabled || IsIntroRead(CurrentSceneKey);
 
             Dictionary<string, List<InteractiveObject>> grouped = new Dictionary<string, List<InteractiveObject>>();
             List<string> orderedKeys = new List<string>();
@@ -167,7 +220,7 @@ namespace TheLastHome
                 {
                     key = key,
                     label = first.GetHintLabel(),
-                    isRead = false
+                    isRead = ReadSceneTopics.Contains($"{CurrentSceneKey}:{key}")
                 };
                 topics.Add(entry);
                 topicByKey[key] = entry;
@@ -176,6 +229,7 @@ namespace TheLastHome
             isActiveInScene = true;
             InstantiateTrackerUI();
             UpdateHud();
+            TryUnlockContinueButton(instant: true);
         }
 
         private void InstantiateTrackerUI()
@@ -263,20 +317,30 @@ namespace TheLastHome
             }
         }
 
-        private void TryUnlockContinueButton()
+        private bool AreAllTopicsRead()
         {
-            if (nextButtonRevealed || !introRead) return;
-
             for (int i = 0; i < topics.Count; i++)
             {
-                if (!topics[i].isRead) return;
+                if (!topics[i].isRead) return false;
             }
+            return true;
+        }
+
+        private void TryUnlockContinueButton(bool instant = false)
+        {
+            if (nextButtonRevealed || !introRead || !AreAllTopicsRead()) return;
 
             nextButtonRevealed = true;
-            if (nextButtonObject != null)
+            if (nextButtonObject == null) return;
+
+            if (instant)
             {
-                StartCoroutine(RevealNextButtonRoutine());
+                StorybookUI.RevealObjectImmediate(nextButtonObject, nextButtonBaseScale);
+                StorybookUI.RevealObjectImmediate(companionBirdObject, companionBirdBaseScale);
+                return;
             }
+
+            StartCoroutine(RevealNextButtonRoutine());
         }
 
         private IEnumerator RevealNextButtonRoutine()
