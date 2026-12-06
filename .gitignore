@@ -9,9 +9,10 @@
 MemoryCaptures/
 Recordings/
 
-# Editor build/utility scripts
-Assets/Editor/
-Assets/Editor.meta
+# Editor build/utility scripts (allow WebGLBuildMenu)
+Assets/Editor/*
+!Assets/Editor/WebGLBuildMenu.cs
+!Assets/Editor/WebGLBuildMenu.cs.meta
 
 # IDE & build artifacts
 .vs/
