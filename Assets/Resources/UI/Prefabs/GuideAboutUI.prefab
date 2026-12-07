@@ -243,8 +243,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 450, y: -34.5}
-  m_SizeDelta: {x: 844, y: 37}
+  m_AnchoredPosition: {x: 450, y: -43}
+  m_SizeDelta: {x: 844, y: 54}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5582133805164181918
 CanvasRenderer:
@@ -276,10 +276,10 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 12800000, guid: 718cdf893331e4e458041b6d4ce866ac, type: 3}
-    m_FontSize: 23
+    m_FontSize: 35
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
+    m_MinSize: 22
     m_MaxSize: 40
     m_Alignment: 3
     m_AlignByGeometry: 0
@@ -883,16 +883,16 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 12800000, guid: 718cdf893331e4e458041b6d4ce866ac, type: 3}
-    m_FontSize: 30
+    m_FontSize: 35
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
+    m_MinSize: 22
     m_MaxSize: 40
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
-    m_HorizontalOverflow: 0
-    m_VerticalOverflow: 0
+    m_HorizontalOverflow: 1
+    m_VerticalOverflow: 1
     m_LineSpacing: 1
   m_Text: INFO PERMAINAN
 --- !u!114 &7082879841230865453
@@ -944,8 +944,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 450, y: -34.5}
-  m_SizeDelta: {x: 844, y: 37}
+  m_AnchoredPosition: {x: 450, y: -43}
+  m_SizeDelta: {x: 844, y: 54}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8489663820151279185
 CanvasRenderer:
@@ -977,10 +977,10 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 12800000, guid: 718cdf893331e4e458041b6d4ce866ac, type: 3}
-    m_FontSize: 23
+    m_FontSize: 35
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
+    m_MinSize: 22
     m_MaxSize: 40
     m_Alignment: 3
     m_AlignByGeometry: 0
@@ -1200,16 +1200,16 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 12800000, guid: 718cdf893331e4e458041b6d4ce866ac, type: 3}
-    m_FontSize: 25
+    m_FontSize: 26
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_MinSize: 20
+    m_MaxSize: 32
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
-    m_HorizontalOverflow: 0
-    m_VerticalOverflow: 0
+    m_HorizontalOverflow: 1
+    m_VerticalOverflow: 1
     m_LineSpacing: 1
   m_Text: TUTUP
 --- !u!114 &7043400453911025135
@@ -1414,18 +1414,18 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 718cdf893331e4e458041b6d4ce866ac, type: 3}
-    m_FontSize: 19
+    m_Font: {fileID: 12800000, guid: a344f51743cc9934ea1e16d0d2bb487f, type: 3}
+    m_FontSize: 31
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_MinSize: 22
+    m_MaxSize: 36
     m_Alignment: 0
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
-    m_LineSpacing: 1.15
+    m_LineSpacing: 1.24
   m_Text: '- Ketuk pohon, buah, tunggul kayu, dan petunjuk di tiap adegan untuk membaca
     informasi edukasi.
 
@@ -1698,18 +1698,18 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 718cdf893331e4e458041b6d4ce866ac, type: 3}
-    m_FontSize: 19
+    m_Font: {fileID: 12800000, guid: a344f51743cc9934ea1e16d0d2bb487f, type: 3}
+    m_FontSize: 31
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_MinSize: 22
+    m_MaxSize: 36
     m_Alignment: 0
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
-    m_LineSpacing: 1.15
+    m_LineSpacing: 1.24
   m_Text: Permainan cerita interaktif ini mengajak pemain mengikuti perjalanan Prisbim,
     anak monyet yang mencari ibunya setelah kebakaran hutan, bersama Pablo sang penjelajah
     cilik.
@@ -1751,7 +1751,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -229, y: 0}
-  m_SizeDelta: {x: 442, y: 52}
+  m_SizeDelta: {x: 442, y: 58}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7100000000000000005
 CanvasRenderer:
@@ -1978,16 +1978,16 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 12800000, guid: 718cdf893331e4e458041b6d4ce866ac, type: 3}
-    m_FontSize: 20
+    m_FontSize: 25
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_MinSize: 18
+    m_MaxSize: 30
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
-    m_HorizontalOverflow: 0
-    m_VerticalOverflow: 0
+    m_HorizontalOverflow: 1
+    m_VerticalOverflow: 1
     m_LineSpacing: 1.0
   m_Text: "PANDUAN & TENTANG"
 --- !u!114 &7100000000000000016
@@ -2043,7 +2043,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 229, y: 0}
-  m_SizeDelta: {x: 442, y: 52}
+  m_SizeDelta: {x: 442, y: 58}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7100000000000000019
 CanvasRenderer:
@@ -2270,16 +2270,16 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 12800000, guid: 718cdf893331e4e458041b6d4ce866ac, type: 3}
-    m_FontSize: 20
+    m_FontSize: 25
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_MinSize: 18
+    m_MaxSize: 30
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
-    m_HorizontalOverflow: 0
-    m_VerticalOverflow: 0
+    m_HorizontalOverflow: 1
+    m_VerticalOverflow: 1
     m_LineSpacing: 1.0
   m_Text: "KREDIT"
 --- !u!114 &7100000000000000030
@@ -2332,7 +2332,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 264}
-  m_SizeDelta: {x: 900, y: 52}
+  m_SizeDelta: {x: 900, y: 58}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &7100000000000000031
 GameObject:
@@ -2453,8 +2453,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 450, y: -97.0}
-  m_SizeDelta: {x: 900, y: 194}
+  m_AnchoredPosition: {x: 450, y: -207}
+  m_SizeDelta: {x: 900, y: 414}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7100000000000000041
 CanvasRenderer:
@@ -2568,8 +2568,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 450, y: -33.5}
-  m_SizeDelta: {x: 844, y: 35}
+  m_AnchoredPosition: {x: 450, y: -43}
+  m_SizeDelta: {x: 844, y: 54}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7100000000000000047
 CanvasRenderer:
@@ -2601,10 +2601,10 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 12800000, guid: 718cdf893331e4e458041b6d4ce866ac, type: 3}
-    m_FontSize: 22
+    m_FontSize: 35
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
+    m_MinSize: 22
     m_MaxSize: 40
     m_Alignment: 3
     m_AlignByGeometry: 0
@@ -2648,8 +2648,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 450, y: -77.0}
-  m_SizeDelta: {x: 844, y: 36}
+  m_AnchoredPosition: {x: 450, y: -129}
+  m_SizeDelta: {x: 844, y: 102}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &7100000000000000051
 GameObject:
@@ -2683,11 +2683,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 7100000000000000050}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0.45, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 29}
-  m_Pivot: {x: 0, y: 1}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0.44, y: 1}
+  m_AnchoredPosition: {x: 0, y: 4}
+  m_SizeDelta: {x: 0, y: -8}
+  m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &7100000000000000053
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -2718,17 +2718,17 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 12800000, guid: 718cdf893331e4e458041b6d4ce866ac, type: 3}
-    m_FontSize: 18
+    m_FontSize: 31
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_MinSize: 22
+    m_MaxSize: 36
     m_Alignment: 3
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
-    m_LineSpacing: 1.0
+    m_LineSpacing: 1.15
   m_Text: "Karakter Ibu Monyet"
 --- !u!1 &7100000000000000055
 GameObject:
@@ -2762,11 +2762,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 7100000000000000050}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.45, y: 1}
+  m_AnchorMin: {x: 0.46, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 29}
-  m_Pivot: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 4}
+  m_SizeDelta: {x: 0, y: -8}
+  m_Pivot: {x: 1, y: 0.5}
 --- !u!222 &7100000000000000057
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -2796,18 +2796,18 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 718cdf893331e4e458041b6d4ce866ac, type: 3}
-    m_FontSize: 17
+    m_Font: {fileID: 12800000, guid: a344f51743cc9934ea1e16d0d2bb487f, type: 3}
+    m_FontSize: 31
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_MinSize: 22
+    m_MaxSize: 36
     m_Alignment: 5
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
-    m_LineSpacing: 1.0
+    m_LineSpacing: 1.15
   m_Text: "Pinterest \u2022 Upload By: Piery"
 --- !u!1 &7100000000000000059
 GameObject:
@@ -2919,8 +2919,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 450, y: -121.0}
-  m_SizeDelta: {x: 844, y: 36}
+  m_AnchoredPosition: {x: 450, y: -241}
+  m_SizeDelta: {x: 844, y: 106}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &7100000000000000065
 GameObject:
@@ -2954,11 +2954,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 7100000000000000064}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0.45, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 29}
-  m_Pivot: {x: 0, y: 1}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0.44, y: 1}
+  m_AnchoredPosition: {x: 0, y: 4}
+  m_SizeDelta: {x: 0, y: -8}
+  m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &7100000000000000067
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -2989,17 +2989,17 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 12800000, guid: 718cdf893331e4e458041b6d4ce866ac, type: 3}
-    m_FontSize: 18
+    m_FontSize: 31
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_MinSize: 22
+    m_MaxSize: 36
     m_Alignment: 3
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
-    m_LineSpacing: 1.0
+    m_LineSpacing: 1.15
   m_Text: "Karakter Pablo"
 --- !u!1 &7100000000000000069
 GameObject:
@@ -3033,11 +3033,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 7100000000000000064}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.45, y: 1}
+  m_AnchorMin: {x: 0.46, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 29}
-  m_Pivot: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 4}
+  m_SizeDelta: {x: 0, y: -8}
+  m_Pivot: {x: 1, y: 0.5}
 --- !u!222 &7100000000000000071
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -3067,18 +3067,18 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 718cdf893331e4e458041b6d4ce866ac, type: 3}
-    m_FontSize: 17
+    m_Font: {fileID: 12800000, guid: a344f51743cc9934ea1e16d0d2bb487f, type: 3}
+    m_FontSize: 31
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_MinSize: 22
+    m_MaxSize: 36
     m_Alignment: 5
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
-    m_LineSpacing: 1.0
+    m_LineSpacing: 1.15
   m_Text: "Creator: Noviantoko Tri Arian \u2022 Source: Vecteezy"
 --- !u!1 &7100000000000000073
 GameObject:
@@ -3189,8 +3189,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 450, y: -161.5}
-  m_SizeDelta: {x: 844, y: 29}
+  m_AnchoredPosition: {x: 450, y: -349}
+  m_SizeDelta: {x: 844, y: 94}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &7100000000000000079
 GameObject:
@@ -3224,11 +3224,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 7100000000000000078}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0.45, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 29}
-  m_Pivot: {x: 0, y: 1}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0.44, y: 1}
+  m_AnchoredPosition: {x: 0, y: 4}
+  m_SizeDelta: {x: 0, y: -8}
+  m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &7100000000000000081
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -3259,17 +3259,17 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 12800000, guid: 718cdf893331e4e458041b6d4ce866ac, type: 3}
-    m_FontSize: 18
+    m_FontSize: 31
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_MinSize: 22
+    m_MaxSize: 36
     m_Alignment: 3
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
-    m_LineSpacing: 1.0
+    m_LineSpacing: 1.15
   m_Text: "Burung Coklat"
 --- !u!1 &7100000000000000083
 GameObject:
@@ -3303,11 +3303,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 7100000000000000078}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.45, y: 1}
+  m_AnchorMin: {x: 0.46, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 29}
-  m_Pivot: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 4}
+  m_SizeDelta: {x: 0, y: -8}
+  m_Pivot: {x: 1, y: 0.5}
 --- !u!222 &7100000000000000085
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -3337,18 +3337,18 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 718cdf893331e4e458041b6d4ce866ac, type: 3}
-    m_FontSize: 17
+    m_Font: {fileID: 12800000, guid: a344f51743cc9934ea1e16d0d2bb487f, type: 3}
+    m_FontSize: 31
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_MinSize: 22
+    m_MaxSize: 36
     m_Alignment: 5
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
-    m_LineSpacing: 1.0
+    m_LineSpacing: 1.15
   m_Text: "Pinterest \u2022 Source: Pikbest"
 --- !u!1 &7100000000000000087
 GameObject:
@@ -3391,8 +3391,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 450, y: -119.0}
-  m_SizeDelta: {x: 900, y: 238}
+  m_AnchoredPosition: {x: 450, y: -268}
+  m_SizeDelta: {x: 900, y: 536}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7100000000000000089
 CanvasRenderer:
@@ -3506,8 +3506,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 450, y: -33.5}
-  m_SizeDelta: {x: 844, y: 35}
+  m_AnchoredPosition: {x: 450, y: -43}
+  m_SizeDelta: {x: 844, y: 54}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7100000000000000095
 CanvasRenderer:
@@ -3539,10 +3539,10 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 12800000, guid: 718cdf893331e4e458041b6d4ce866ac, type: 3}
-    m_FontSize: 22
+    m_FontSize: 35
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
+    m_MinSize: 22
     m_MaxSize: 40
     m_Alignment: 3
     m_AlignByGeometry: 0
@@ -3586,8 +3586,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 450, y: -77.0}
-  m_SizeDelta: {x: 844, y: 36}
+  m_AnchoredPosition: {x: 450, y: -131}
+  m_SizeDelta: {x: 844, y: 106}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &7100000000000000099
 GameObject:
@@ -3621,11 +3621,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 7100000000000000098}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0.45, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 29}
-  m_Pivot: {x: 0, y: 1}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0.44, y: 1}
+  m_AnchoredPosition: {x: 0, y: 4}
+  m_SizeDelta: {x: 0, y: -8}
+  m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &7100000000000000101
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -3656,17 +3656,17 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 12800000, guid: 718cdf893331e4e458041b6d4ce866ac, type: 3}
-    m_FontSize: 18
+    m_FontSize: 31
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_MinSize: 22
+    m_MaxSize: 36
     m_Alignment: 3
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
-    m_LineSpacing: 1.0
+    m_LineSpacing: 1.15
   m_Text: "Background Hutan Asri 1"
 --- !u!1 &7100000000000000103
 GameObject:
@@ -3700,11 +3700,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 7100000000000000098}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.45, y: 1}
+  m_AnchorMin: {x: 0.46, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 29}
-  m_Pivot: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 4}
+  m_SizeDelta: {x: 0, y: -8}
+  m_Pivot: {x: 1, y: 0.5}
 --- !u!222 &7100000000000000105
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -3734,18 +3734,18 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 718cdf893331e4e458041b6d4ce866ac, type: 3}
-    m_FontSize: 17
+    m_Font: {fileID: 12800000, guid: a344f51743cc9934ea1e16d0d2bb487f, type: 3}
+    m_FontSize: 31
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_MinSize: 22
+    m_MaxSize: 36
     m_Alignment: 5
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
-    m_LineSpacing: 1.0
+    m_LineSpacing: 1.15
   m_Text: "Creator: KDP vibe \u2022 Source: Vecteezy"
 --- !u!1 &7100000000000000107
 GameObject:
@@ -3857,8 +3857,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 450, y: -121.0}
-  m_SizeDelta: {x: 844, y: 36}
+  m_AnchoredPosition: {x: 450, y: -245}
+  m_SizeDelta: {x: 844, y: 106}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &7100000000000000113
 GameObject:
@@ -3892,11 +3892,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 7100000000000000112}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0.45, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 29}
-  m_Pivot: {x: 0, y: 1}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0.44, y: 1}
+  m_AnchoredPosition: {x: 0, y: 4}
+  m_SizeDelta: {x: 0, y: -8}
+  m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &7100000000000000115
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -3927,17 +3927,17 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 12800000, guid: 718cdf893331e4e458041b6d4ce866ac, type: 3}
-    m_FontSize: 18
+    m_FontSize: 31
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_MinSize: 22
+    m_MaxSize: 36
     m_Alignment: 3
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
-    m_LineSpacing: 1.0
+    m_LineSpacing: 1.15
   m_Text: "Background Hutan Asri 2"
 --- !u!1 &7100000000000000117
 GameObject:
@@ -3971,11 +3971,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 7100000000000000112}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.45, y: 1}
+  m_AnchorMin: {x: 0.46, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 29}
-  m_Pivot: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 4}
+  m_SizeDelta: {x: 0, y: -8}
+  m_Pivot: {x: 1, y: 0.5}
 --- !u!222 &7100000000000000119
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -4005,18 +4005,18 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 718cdf893331e4e458041b6d4ce866ac, type: 3}
-    m_FontSize: 17
+    m_Font: {fileID: 12800000, guid: a344f51743cc9934ea1e16d0d2bb487f, type: 3}
+    m_FontSize: 31
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_MinSize: 22
+    m_MaxSize: 36
     m_Alignment: 5
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
-    m_LineSpacing: 1.0
+    m_LineSpacing: 1.15
   m_Text: "Pinterest \u2022 Source: Vecteezy"
 --- !u!1 &7100000000000000121
 GameObject:
@@ -4128,8 +4128,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 450, y: -165.0}
-  m_SizeDelta: {x: 844, y: 36}
+  m_AnchoredPosition: {x: 450, y: -359}
+  m_SizeDelta: {x: 844, y: 106}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &7100000000000000127
 GameObject:
@@ -4163,11 +4163,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 7100000000000000126}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0.45, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 29}
-  m_Pivot: {x: 0, y: 1}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0.44, y: 1}
+  m_AnchoredPosition: {x: 0, y: 4}
+  m_SizeDelta: {x: 0, y: -8}
+  m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &7100000000000000129
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -4198,17 +4198,17 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 12800000, guid: 718cdf893331e4e458041b6d4ce866ac, type: 3}
-    m_FontSize: 18
+    m_FontSize: 31
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_MinSize: 22
+    m_MaxSize: 36
     m_Alignment: 3
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
-    m_LineSpacing: 1.0
+    m_LineSpacing: 1.15
   m_Text: "Background Hutan Tidak Asri 1"
 --- !u!1 &7100000000000000131
 GameObject:
@@ -4242,11 +4242,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 7100000000000000126}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.45, y: 1}
+  m_AnchorMin: {x: 0.46, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 29}
-  m_Pivot: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 4}
+  m_SizeDelta: {x: 0, y: -8}
+  m_Pivot: {x: 1, y: 0.5}
 --- !u!222 &7100000000000000133
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -4276,18 +4276,18 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 718cdf893331e4e458041b6d4ce866ac, type: 3}
-    m_FontSize: 17
+    m_Font: {fileID: 12800000, guid: a344f51743cc9934ea1e16d0d2bb487f, type: 3}
+    m_FontSize: 31
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_MinSize: 22
+    m_MaxSize: 36
     m_Alignment: 5
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
-    m_LineSpacing: 1.0
+    m_LineSpacing: 1.15
   m_Text: "Pinterest"
 --- !u!1 &7100000000000000135
 GameObject:
@@ -4398,8 +4398,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 450, y: -205.5}
-  m_SizeDelta: {x: 844, y: 29}
+  m_AnchoredPosition: {x: 450, y: -469}
+  m_SizeDelta: {x: 844, y: 98}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &7100000000000000141
 GameObject:
@@ -4433,11 +4433,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 7100000000000000140}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0.45, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 29}
-  m_Pivot: {x: 0, y: 1}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0.44, y: 1}
+  m_AnchoredPosition: {x: 0, y: 4}
+  m_SizeDelta: {x: 0, y: -8}
+  m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &7100000000000000143
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -4468,17 +4468,17 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 12800000, guid: 718cdf893331e4e458041b6d4ce866ac, type: 3}
-    m_FontSize: 18
+    m_FontSize: 31
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_MinSize: 22
+    m_MaxSize: 36
     m_Alignment: 3
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
-    m_LineSpacing: 1.0
+    m_LineSpacing: 1.15
   m_Text: "Background Hutan Tidak Asri 2"
 --- !u!1 &7100000000000000145
 GameObject:
@@ -4512,11 +4512,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 7100000000000000140}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.45, y: 1}
+  m_AnchorMin: {x: 0.46, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 29}
-  m_Pivot: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 4}
+  m_SizeDelta: {x: 0, y: -8}
+  m_Pivot: {x: 1, y: 0.5}
 --- !u!222 &7100000000000000147
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -4546,18 +4546,18 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 718cdf893331e4e458041b6d4ce866ac, type: 3}
-    m_FontSize: 17
+    m_Font: {fileID: 12800000, guid: a344f51743cc9934ea1e16d0d2bb487f, type: 3}
+    m_FontSize: 31
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_MinSize: 22
+    m_MaxSize: 36
     m_Alignment: 5
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
-    m_LineSpacing: 1.0
+    m_LineSpacing: 1.15
   m_Text: "Creator: Angyee VDO \u2022 Source: Vecteezy"
 --- !u!1 &7100000000000000149
 GameObject:
@@ -4599,8 +4599,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 450, y: -97.0}
-  m_SizeDelta: {x: 900, y: 194}
+  m_AnchoredPosition: {x: 450, y: -166}
+  m_SizeDelta: {x: 900, y: 332}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7100000000000000151
 CanvasRenderer:
@@ -4714,8 +4714,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 450, y: -33.5}
-  m_SizeDelta: {x: 844, y: 35}
+  m_AnchoredPosition: {x: 450, y: -43}
+  m_SizeDelta: {x: 844, y: 54}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7100000000000000157
 CanvasRenderer:
@@ -4747,10 +4747,10 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 12800000, guid: 718cdf893331e4e458041b6d4ce866ac, type: 3}
-    m_FontSize: 22
+    m_FontSize: 35
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
+    m_MinSize: 22
     m_MaxSize: 40
     m_Alignment: 3
     m_AlignByGeometry: 0
@@ -4794,8 +4794,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 450, y: -77.0}
-  m_SizeDelta: {x: 844, y: 36}
+  m_AnchoredPosition: {x: 450, y: -108}
+  m_SizeDelta: {x: 844, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &7100000000000000161
 GameObject:
@@ -4829,11 +4829,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 7100000000000000160}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0.45, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 29}
-  m_Pivot: {x: 0, y: 1}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0.44, y: 1}
+  m_AnchoredPosition: {x: 0, y: 4}
+  m_SizeDelta: {x: 0, y: -8}
+  m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &7100000000000000163
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -4864,17 +4864,17 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 12800000, guid: 718cdf893331e4e458041b6d4ce866ac, type: 3}
-    m_FontSize: 18
+    m_FontSize: 31
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_MinSize: 22
+    m_MaxSize: 36
     m_Alignment: 3
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
-    m_LineSpacing: 1.0
+    m_LineSpacing: 1.15
   m_Text: "Item Tanaman Bunga"
 --- !u!1 &7100000000000000165
 GameObject:
@@ -4908,11 +4908,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 7100000000000000160}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.45, y: 1}
+  m_AnchorMin: {x: 0.46, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 29}
-  m_Pivot: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 4}
+  m_SizeDelta: {x: 0, y: -8}
+  m_Pivot: {x: 1, y: 0.5}
 --- !u!222 &7100000000000000167
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -4942,18 +4942,18 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 718cdf893331e4e458041b6d4ce866ac, type: 3}
-    m_FontSize: 17
+    m_Font: {fileID: 12800000, guid: a344f51743cc9934ea1e16d0d2bb487f, type: 3}
+    m_FontSize: 31
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_MinSize: 22
+    m_MaxSize: 36
     m_Alignment: 5
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
-    m_LineSpacing: 1.0
+    m_LineSpacing: 1.15
   m_Text: "Pinterest"
 --- !u!1 &7100000000000000169
 GameObject:
@@ -5065,8 +5065,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 450, y: -121.0}
-  m_SizeDelta: {x: 844, y: 36}
+  m_AnchoredPosition: {x: 450, y: -199}
+  m_SizeDelta: {x: 844, y: 106}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &7100000000000000175
 GameObject:
@@ -5100,11 +5100,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 7100000000000000174}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0.45, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 29}
-  m_Pivot: {x: 0, y: 1}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0.44, y: 1}
+  m_AnchoredPosition: {x: 0, y: 4}
+  m_SizeDelta: {x: 0, y: -8}
+  m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &7100000000000000177
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -5135,17 +5135,17 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 12800000, guid: 718cdf893331e4e458041b6d4ce866ac, type: 3}
-    m_FontSize: 18
+    m_FontSize: 31
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_MinSize: 22
+    m_MaxSize: 36
     m_Alignment: 3
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
-    m_LineSpacing: 1.0
+    m_LineSpacing: 1.15
   m_Text: "Matahari Senyum"
 --- !u!1 &7100000000000000179
 GameObject:
@@ -5179,11 +5179,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 7100000000000000174}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.45, y: 1}
+  m_AnchorMin: {x: 0.46, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 29}
-  m_Pivot: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 4}
+  m_SizeDelta: {x: 0, y: -8}
+  m_Pivot: {x: 1, y: 0.5}
 --- !u!222 &7100000000000000181
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -5213,18 +5213,18 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 718cdf893331e4e458041b6d4ce866ac, type: 3}
-    m_FontSize: 17
+    m_Font: {fileID: 12800000, guid: a344f51743cc9934ea1e16d0d2bb487f, type: 3}
+    m_FontSize: 31
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_MinSize: 22
+    m_MaxSize: 36
     m_Alignment: 5
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
-    m_LineSpacing: 1.0
+    m_LineSpacing: 1.15
   m_Text: "Creator: Kauther Al-Omari \u2022 Pinterest"
 --- !u!1 &7100000000000000183
 GameObject:
@@ -5335,8 +5335,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 450, y: -161.5}
-  m_SizeDelta: {x: 844, y: 29}
+  m_AnchoredPosition: {x: 450, y: -287}
+  m_SizeDelta: {x: 844, y: 54}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &7100000000000000189
 GameObject:
@@ -5370,11 +5370,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 7100000000000000188}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0.45, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 29}
-  m_Pivot: {x: 0, y: 1}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0.44, y: 1}
+  m_AnchoredPosition: {x: 0, y: 4}
+  m_SizeDelta: {x: 0, y: -8}
+  m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &7100000000000000191
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -5405,17 +5405,17 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 12800000, guid: 718cdf893331e4e458041b6d4ce866ac, type: 3}
-    m_FontSize: 18
+    m_FontSize: 31
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_MinSize: 22
+    m_MaxSize: 36
     m_Alignment: 3
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
-    m_LineSpacing: 1.0
+    m_LineSpacing: 1.15
   m_Text: "Tanaman Pohon"
 --- !u!1 &7100000000000000193
 GameObject:
@@ -5449,11 +5449,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 7100000000000000188}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.45, y: 1}
+  m_AnchorMin: {x: 0.46, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 29}
-  m_Pivot: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 4}
+  m_SizeDelta: {x: 0, y: -8}
+  m_Pivot: {x: 1, y: 0.5}
 --- !u!222 &7100000000000000195
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -5483,18 +5483,18 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 718cdf893331e4e458041b6d4ce866ac, type: 3}
-    m_FontSize: 17
+    m_Font: {fileID: 12800000, guid: a344f51743cc9934ea1e16d0d2bb487f, type: 3}
+    m_FontSize: 31
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_MinSize: 22
+    m_MaxSize: 36
     m_Alignment: 5
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
-    m_LineSpacing: 1.0
+    m_LineSpacing: 1.15
   m_Text: "Pinterest"
 --- !u!1 &7100000000000000035
 GameObject:
