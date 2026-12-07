@@ -1,26 +1,26 @@
 using System;
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 namespace TheLastHome
 {
     public class EducationDialogUI : MonoBehaviour
     {
         private const string PrefabResourcePath = "UI/Prefabs/VNDialogueUI";
-        private const float TypingInterval = 0.018f;
-        private const int MaxCharsPerPage = 270;
+        private const float BottomScrollThreshold = 0.03f;
+        private const float OverflowTolerancePx = 8f;
+        private const float KeyboardScrollSpeedPx = 680f;
 
         private static EducationDialogUI instance;
 
         private VnDialogueBoxView view;
-        private readonly List<string> pages = new List<string>();
-        private int pageIndex = 0;
-        private bool isShowing = false;
-        private bool isTyping = false;
+        private bool isShowing;
+        private bool hasUnlockedUnderstood;
+        private bool isSyncingScroll;
         private float openTimestamp = -10f;
-        private Coroutine typingCoroutine;
+        private Coroutine scrollResetCoroutine;
         private Action onClosedCallback;
 
         public static bool IsDialogOpen => instance != null && instance.isShowing;
@@ -52,10 +52,19 @@ namespace TheLastHome
             SceneManager.sceneLoaded -= OnSceneLoaded;
         }
 
+        private void OnDestroy()
+        {
+            if (view != null && view.bodyScrollRect != null)
+            {
+                view.bodyScrollRect.onValueChanged.RemoveListener(OnBodyScrollChanged);
+            }
+        }
+
         private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
-            StopTyping();
+            StopScrollReset();
             isShowing = false;
+            hasUnlockedUnderstood = false;
             onClosedCallback = null;
             if (view != null && view.rootContainer != null)
             {
@@ -88,20 +97,23 @@ namespace TheLastHome
         {
             if (!isShowing || view == null) return;
 
-            view.AnimateAdvanceArrow();
+            view.AnimateScrollCueArrow();
 
-            if (StorybookUI.IsOverlayMenuOpen) return;
+            if (StorybookUI.IsOverlayMenuOpen || scrollResetCoroutine != null) return;
             if (Time.unscaledTime - openTimestamp < 0.14f) return;
 
-            if (Input.GetKeyDown(KeyCode.Escape))
+            if (!hasUnlockedUnderstood)
+            {
+                HandleKeyboardScroll();
+                return;
+            }
+
+            if (Input.GetKeyDown(KeyCode.Escape) ||
+                Input.GetKeyDown(KeyCode.Space) ||
+                Input.GetKeyDown(KeyCode.Return) ||
+                Input.GetKeyDown(KeyCode.KeypadEnter))
             {
                 Close();
-            }
-            else if (Input.GetKeyDown(KeyCode.Space) ||
-                     Input.GetKeyDown(KeyCode.Return) ||
-                     Input.GetKeyDown(KeyCode.KeypadEnter))
-            {
-                HandleAdvanceInput();
             }
         }
 
@@ -125,17 +137,20 @@ namespace TheLastHome
             if (view.backdropAdvanceButton != null)
             {
                 view.backdropAdvanceButton.onClick.RemoveAllListeners();
-                view.backdropAdvanceButton.onClick.AddListener(HandleAdvanceInput);
             }
             if (view.boxAdvanceButton != null)
             {
                 view.boxAdvanceButton.onClick.RemoveAllListeners();
-                view.boxAdvanceButton.onClick.AddListener(HandleAdvanceInput);
-                // Let the full-screen backdrop handle clicks when present so minor drags off the panel edge still advance.
-                if (view.backdropAdvanceButton != null && view.boxAdvanceButton.targetGraphic != null)
-                {
-                    view.boxAdvanceButton.targetGraphic.raycastTarget = false;
-                }
+            }
+            if (view.understoodButton != null)
+            {
+                view.understoodButton.onClick.RemoveAllListeners();
+                view.understoodButton.onClick.AddListener(HandleUnderstoodClicked);
+            }
+            if (view.bodyScrollRect != null)
+            {
+                view.bodyScrollRect.onValueChanged.RemoveListener(OnBodyScrollChanged);
+                view.bodyScrollRect.onValueChanged.AddListener(OnBodyScrollChanged);
             }
             if (view.rootContainer != null)
             {
@@ -152,7 +167,7 @@ namespace TheLastHome
                 return;
             }
 
-            StopTyping();
+            StopScrollReset();
 
             Action previousCallback = onClosedCallback;
             onClosedCallback = onClosed;
@@ -161,92 +176,204 @@ namespace TheLastHome
                 previousCallback.Invoke();
             }
 
-            pages.Clear();
-            pages.AddRange(PaginateMessage(message ?? ""));
-            if (pages.Count == 0) pages.Add("");
-
-            pageIndex = 0;
             isShowing = true;
+            hasUnlockedUnderstood = false;
             openTimestamp = Time.unscaledTime;
 
             view.SetSpeaker(title, IsCharacterTitle(title));
+            if (view.pageCounterText != null)
+            {
+                view.pageCounterText.text = "";
+            }
+            view.SetAdvanceCue(false);
+
+            string normalized = string.IsNullOrWhiteSpace(message)
+                ? ""
+                : message.Replace("\r\n", "\n").Replace('\r', '\n').Trim();
+
+            if (view.bodyText != null)
+            {
+                view.bodyText.text = normalized;
+            }
+
             if (view.rootContainer != null)
             {
                 view.rootContainer.SetActive(true);
             }
-            DisplayCurrentPage();
+
+            view.SetScrollPromptState(false, false);
+            SyncScrollLayout(resetToTop: true, allowUnlockCheck: false);
+            scrollResetCoroutine = StartCoroutine(ResetScrollAfterLayoutRoutine());
         }
 
-        private void DisplayCurrentPage()
+        private IEnumerator ResetScrollAfterLayoutRoutine()
         {
-            if (view.pageCounterText != null)
+            // Tunggu satu frame agar CanvasScaler, ContentSizeFitter, dan text wrapping stabil
+            // sebelum mengecek apakah isi narasi melampaui tinggi viewport.
+            yield return null;
+
+            scrollResetCoroutine = null;
+            SyncScrollLayout(resetToTop: true, allowUnlockCheck: true);
+        }
+
+        private void SyncScrollLayout(bool resetToTop, bool allowUnlockCheck)
+        {
+            if (view == null) return;
+
+            isSyncingScroll = true;
+            try
             {
-                view.pageCounterText.text = pages.Count > 1 ? $"{pageIndex + 1} / {pages.Count}" : "";
+                Canvas.ForceUpdateCanvases();
+                if (view.scrollContentRect != null)
+                {
+                    LayoutRebuilder.ForceRebuildLayoutImmediate(view.scrollContentRect);
+                }
+                if (view.bodyScrollRect != null && resetToTop)
+                {
+                    view.bodyScrollRect.StopMovement();
+                    view.bodyScrollRect.verticalNormalizedPosition = 1f;
+                }
+            }
+            finally
+            {
+                isSyncingScroll = false;
             }
 
-            view.SetAdvanceCue(false);
-            StopTyping();
-            typingCoroutine = StartCoroutine(TypePageRoutine(pages[pageIndex]));
-        }
-
-        private IEnumerator TypePageRoutine(string fullText)
-        {
-            isTyping = true;
-            view.bodyText.text = "";
-
-            for (int i = 0; i < fullText.Length; i++)
+            if (allowUnlockCheck)
             {
-                view.bodyText.text += fullText[i];
-                yield return new WaitForSecondsRealtime(TypingInterval);
+                ApplyInitialScrollPromptState();
             }
-
-            isTyping = false;
-            typingCoroutine = null;
-            bool isLast = pageIndex >= pages.Count - 1;
-            view.SetAdvanceCue(true, isLast ? view.closePromptText : view.continuePromptText);
         }
 
-        private void HandleAdvanceInput()
+        private void ApplyInitialScrollPromptState()
         {
-            if (!isShowing || view == null || StorybookUI.IsOverlayMenuOpen) return;
-            if (Time.unscaledTime - openTimestamp < 0.10f) return;
+            if (view == null) return;
 
-            if (isTyping)
+            if (view.bodyScrollRect == null || view.understoodButton == null)
             {
-                StopTyping();
-                view.bodyText.text = pages[pageIndex];
-                bool isLast = pageIndex >= pages.Count - 1;
-                view.SetAdvanceCue(true, isLast ? view.closePromptText : view.continuePromptText);
+                UnlockUnderstood();
                 return;
             }
 
-            if (pageIndex < pages.Count - 1)
+            if (HasScrollableOverflow(out _, out _))
             {
-                pageIndex++;
-                DisplayCurrentPage();
+                hasUnlockedUnderstood = false;
+                view.SetScrollPromptState(false, true);
+                return;
             }
-            else
+
+            UnlockUnderstood();
+        }
+
+        private void OnBodyScrollChanged(Vector2 _)
+        {
+            if (!isShowing || isSyncingScroll || hasUnlockedUnderstood || scrollResetCoroutine != null)
             {
-                Close();
+                return;
+            }
+            EvaluateScrollCompletion();
+        }
+
+        private void EvaluateScrollCompletion()
+        {
+            if (view == null || hasUnlockedUnderstood) return;
+
+            if (view.bodyScrollRect == null || view.understoodButton == null)
+            {
+                UnlockUnderstood();
+                return;
+            }
+
+            if (!HasScrollableOverflow(out float viewportHeight, out float contentHeight))
+            {
+                if (viewportHeight > 10f && contentHeight > 1f)
+                {
+                    UnlockUnderstood();
+                }
+                return;
+            }
+
+            if (view.bodyScrollRect.verticalNormalizedPosition <= BottomScrollThreshold)
+            {
+                UnlockUnderstood();
             }
         }
 
-        private void StopTyping()
+        private bool HasScrollableOverflow(out float viewportHeight, out float contentHeight)
         {
-            if (typingCoroutine != null)
+            viewportHeight = 0f;
+            contentHeight = 0f;
+            if (view == null || view.bodyScrollRect == null || view.scrollContentRect == null)
             {
-                StopCoroutine(typingCoroutine);
-                typingCoroutine = null;
+                return false;
             }
-            isTyping = false;
+
+            RectTransform viewport = view.bodyScrollRect.viewport != null
+                ? view.bodyScrollRect.viewport
+                : (RectTransform)view.bodyScrollRect.transform;
+
+            viewportHeight = viewport.rect.height;
+            contentHeight = view.scrollContentRect.rect.height;
+            return contentHeight > viewportHeight + OverflowTolerancePx;
+        }
+
+        private void HandleKeyboardScroll()
+        {
+            if (view == null || view.bodyScrollRect == null) return;
+            if (!HasScrollableOverflow(out float viewportHeight, out float contentHeight)) return;
+
+            float deltaPixels = 0f;
+            if (Input.GetKey(KeyCode.DownArrow) || Input.GetKey(KeyCode.S))
+            {
+                deltaPixels -= KeyboardScrollSpeedPx * Time.unscaledDeltaTime;
+            }
+            if (Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.W))
+            {
+                deltaPixels += KeyboardScrollSpeedPx * Time.unscaledDeltaTime;
+            }
+            if (Input.GetKeyDown(KeyCode.PageDown) || Input.GetKeyDown(KeyCode.Space))
+            {
+                deltaPixels -= viewportHeight * 0.72f;
+            }
+            if (Input.GetKeyDown(KeyCode.PageUp))
+            {
+                deltaPixels += viewportHeight * 0.72f;
+            }
+
+            if (Mathf.Approximately(deltaPixels, 0f)) return;
+
+            float scrollableRange = Mathf.Max(1f, contentHeight - viewportHeight);
+            float nextPos = Mathf.Clamp01(view.bodyScrollRect.verticalNormalizedPosition + deltaPixels / scrollableRange);
+            view.bodyScrollRect.StopMovement();
+            view.bodyScrollRect.verticalNormalizedPosition = nextPos;
+            EvaluateScrollCompletion();
+        }
+
+        private void HandleUnderstoodClicked()
+        {
+            if (!isShowing || StorybookUI.IsOverlayMenuOpen) return;
+            if (Time.unscaledTime - openTimestamp < 0.10f) return;
+            if (!hasUnlockedUnderstood && view != null && view.understoodButton != null) return;
+
+            Close();
+        }
+
+        private void StopScrollReset()
+        {
+            if (scrollResetCoroutine != null)
+            {
+                StopCoroutine(scrollResetCoroutine);
+                scrollResetCoroutine = null;
+            }
         }
 
         private void Close()
         {
             if (!isShowing) return;
 
-            StopTyping();
+            StopScrollReset();
             isShowing = false;
+            hasUnlockedUnderstood = false;
             if (view != null && view.rootContainer != null)
             {
                 view.rootContainer.SetActive(false);
@@ -257,121 +384,20 @@ namespace TheLastHome
             cb?.Invoke();
         }
 
+        private void UnlockUnderstood()
+        {
+            hasUnlockedUnderstood = true;
+            if (view != null)
+            {
+                view.SetScrollPromptState(true, false);
+            }
+        }
+
         private static bool IsCharacterTitle(string title)
         {
             if (string.IsNullOrEmpty(title)) return false;
             string low = title.ToLowerInvariant();
             return low.Contains("prisbim") || low.Contains("ibu monyet") || low.Contains("pablo");
-        }
-
-        private static List<string> PaginateMessage(string raw)
-        {
-            List<string> result = new List<string>();
-            if (string.IsNullOrWhiteSpace(raw))
-            {
-                result.Add("");
-                return result;
-            }
-
-            string normalized = raw.Replace("\r\n", "\n").Replace('\r', '\n').Trim();
-            string[] paragraphs = normalized.Split(new[] { "\n\n" }, StringSplitOptions.RemoveEmptyEntries);
-
-            string buffer = "";
-            for (int p = 0; p < paragraphs.Length; p++)
-            {
-                string para = paragraphs[p].Trim();
-                if (string.IsNullOrEmpty(para)) continue;
-
-                if (para.Length <= MaxCharsPerPage)
-                {
-                    if (buffer.Length == 0)
-                    {
-                        buffer = para;
-                    }
-                    else if (buffer.Length + 2 + para.Length <= MaxCharsPerPage)
-                    {
-                        buffer = buffer + "\n" + para;
-                    }
-                    else
-                    {
-                        result.Add(buffer);
-                        buffer = para;
-                    }
-                    continue;
-                }
-
-                if (buffer.Length > 0)
-                {
-                    result.Add(buffer);
-                    buffer = "";
-                }
-
-                string[] sentences = SplitIntoSentences(para);
-                string current = "";
-                for (int s = 0; s < sentences.Length; s++)
-                {
-                    string piece = sentences[s].Trim();
-                    if (string.IsNullOrEmpty(piece)) continue;
-
-                    if (current.Length == 0)
-                    {
-                        current = piece;
-                    }
-                    else if (current.Length + 1 + piece.Length <= MaxCharsPerPage)
-                    {
-                        current = current + " " + piece;
-                    }
-                    else
-                    {
-                        result.Add(current);
-                        current = piece;
-                    }
-                }
-
-                if (current.Length > 0)
-                {
-                    result.Add(current);
-                }
-            }
-
-            if (buffer.Length > 0)
-            {
-                result.Add(buffer);
-            }
-
-            return result;
-        }
-
-        private static string[] SplitIntoSentences(string paragraph)
-        {
-            List<string> sentences = new List<string>();
-            int start = 0;
-            for (int i = 0; i < paragraph.Length; i++)
-            {
-                char ch = paragraph[i];
-                bool isLineBreak = ch == '\n';
-                bool isPunctEnd = (ch == '.' || ch == '!' || ch == '?') &&
-                                  (i + 1 >= paragraph.Length || char.IsWhiteSpace(paragraph[i + 1]));
-
-                if (isLineBreak || isPunctEnd)
-                {
-                    int len = i - start + (isLineBreak ? 0 : 1);
-                    if (len > 0)
-                    {
-                        string sub = paragraph.Substring(start, len).Trim();
-                        if (!string.IsNullOrEmpty(sub)) sentences.Add(sub);
-                    }
-                    start = i + 1;
-                }
-            }
-
-            if (start < paragraph.Length)
-            {
-                string tail = paragraph.Substring(start).Trim();
-                if (!string.IsNullOrEmpty(tail)) sentences.Add(tail);
-            }
-
-            return sentences.ToArray();
         }
     }
 }
