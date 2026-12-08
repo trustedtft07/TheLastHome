@@ -201,6 +201,8 @@ namespace TheLastHome
                 view.rootContainer.SetActive(true);
             }
 
+            SoundEffectManager.PlayInfoPopupSound();
+
             view.SetScrollPromptState(false, false);
             SyncScrollLayout(resetToTop: true, allowUnlockCheck: false);
             scrollResetCoroutine = StartCoroutine(ResetScrollAfterLayoutRoutine());
@@ -371,6 +373,7 @@ namespace TheLastHome
         {
             if (!isShowing) return;
 
+            SoundEffectManager.PlayTapSound();
             StopScrollReset();
             isShowing = false;
             hasUnlockedUnderstood = false;

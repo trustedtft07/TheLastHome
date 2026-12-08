@@ -82,6 +82,7 @@ namespace TheLastHome
         {
             if (ShowMenu && Input.GetKeyDown(KeyCode.Escape))
             {
+                SoundEffectManager.PlayTapSound();
                 CloseMenu();
             }
         }
@@ -105,7 +106,11 @@ namespace TheLastHome
 
             if (view.closeButton != null)
             {
-                view.closeButton.onClick.AddListener(CloseMenu);
+                view.closeButton.onClick.AddListener(() =>
+                {
+                    SoundEffectManager.PlayTapSound();
+                    CloseMenu();
+                });
             }
             if (view.guideTabButton != null)
             {
@@ -122,6 +127,7 @@ namespace TheLastHome
         private void SelectTab(InfoTab tab)
         {
             if (activeTab == tab) return;
+            SoundEffectManager.PlayTapSound();
             activeTab = tab;
             ApplyTabState(resetScroll: true);
         }
