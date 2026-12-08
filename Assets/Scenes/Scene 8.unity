@@ -2898,6 +2898,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e366d8f323bf9864786d304996fa7d89, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  volume: 0.5
+  isMuted: 0
 --- !u!4 &976000003
 Transform:
   m_ObjectHideFlags: 0
@@ -4269,6 +4271,16 @@ MonoBehaviour:
   advanceCueGroup: {fileID: 889220556}
   advanceHintText: {fileID: 337468148}
   advanceArrow: {fileID: 838400663}
+  bodyScrollRect: {fileID: 0}
+  scrollContentRect: {fileID: 0}
+  speakerPillImage: {fileID: 0}
+  naratorPillSprite: {fileID: 0}
+  characterPillSprite: {fileID: 0}
+  autoResizeSpeakerTab: 1
+  scrollCueGroup: {fileID: 0}
+  scrollCueArrow: {fileID: 0}
+  understoodButton: {fileID: 0}
+  understoodButtonLabel: {fileID: 0}
   defaultSpeakerLabel: Narator
   continuePromptText: Ketuk untuk lanjut
   closePromptText: Ketuk untuk tutup

@@ -801,9 +801,9 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: 6cfa3780255cacd4db3a91a6205cfc80, type: 3}
-  m_PlayOnAwake: 1
-  m_Volume: 1
+  m_audioClip: {fileID: 8300000, guid: f74fec383953d9749aaf1db54b42ce82, type: 3}
+  m_PlayOnAwake: 0
+  m_Volume: 0
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -900,7 +900,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bgmSource: {fileID: 459720321}
-  bgmClip: {fileID: 8300000, guid: 6cfa3780255cacd4db3a91a6205cfc80, type: 3}
+  bgmClip: {fileID: 8300000, guid: f74fec383953d9749aaf1db54b42ce82, type: 3}
   volume: 0.5
   isMuted: 0
 --- !u!4 &459720323
