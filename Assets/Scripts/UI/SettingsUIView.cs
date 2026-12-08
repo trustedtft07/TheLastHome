@@ -7,19 +7,28 @@ namespace TheLastHome
     {
         public GameObject rootOverlay;
         public Button closeButton;
-        public Button muteToggleButton;
-        public Text muteButtonLabel;
-        public Button volDownButton;
-        public Button volUpButton;
-        public Slider volumeSlider;
-        public Text volumeValueText;
+
+        [Header("Kontrol Audio BGM")]
+        public Button bgmMuteButton;
+        public Text bgmMuteLabel;
+        public Button bgmVolDownButton;
+        public Button bgmVolUpButton;
+        public Slider bgmVolumeSlider;
+        public Text bgmVolumeValueText;
+
+        [Header("Kontrol Audio SFX")]
+        public Button sfxMuteButton;
+        public Text sfxMuteLabel;
+        public Button sfxVolDownButton;
+        public Button sfxVolUpButton;
+        public Slider sfxVolumeSlider;
+        public Text sfxVolumeValueText;
 
         [Header("Sprite Tombol Mute")]
         public Sprite muteActiveSprite;
         public Sprite muteMutedSprite;
 
         [Header("Label Status Audio")]
-        public string audioDisabledLabel = "Nonaktif";
         public string audioMutedLabel = "Mati";
         public string audioActiveLabel = "Aktif";
     }

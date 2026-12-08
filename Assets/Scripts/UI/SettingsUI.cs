@@ -11,7 +11,8 @@ namespace TheLastHome
         public static bool ShowMenu = false;
 
         private SettingsUIView view;
-        private bool updatingSliderFromCode = false;
+        private bool updatingFromCode = false;
+        private float lastSfxPreviewTime = -10f;
 
         private void Awake()
         {
@@ -71,6 +72,7 @@ namespace TheLastHome
 
             if (Input.GetKeyDown(KeyCode.Escape))
             {
+                SoundEffectManager.PlayTapSound();
                 CloseMenu();
             }
             else
@@ -98,43 +100,102 @@ namespace TheLastHome
 
             if (view.closeButton != null)
             {
-                view.closeButton.onClick.AddListener(CloseMenu);
-            }
-            if (view.muteToggleButton != null)
-            {
-                view.muteToggleButton.onClick.AddListener(() =>
+                view.closeButton.onClick.AddListener(() =>
                 {
-                    if (BGMManager.Instance != null) BGMManager.Instance.ToggleMute();
-                    SyncAudioState();
-                });
-            }
-            if (view.volDownButton != null)
-            {
-                view.volDownButton.onClick.AddListener(() =>
-                {
-                    if (BGMManager.Instance != null) BGMManager.Instance.DecreaseVolume(0.1f);
-                    SyncAudioState();
-                });
-            }
-            if (view.volUpButton != null)
-            {
-                view.volUpButton.onClick.AddListener(() =>
-                {
-                    if (BGMManager.Instance != null) BGMManager.Instance.IncreaseVolume(0.1f);
-                    SyncAudioState();
-                });
-            }
-            if (view.volumeSlider != null)
-            {
-                view.volumeSlider.onValueChanged.AddListener(val =>
-                {
-                    if (updatingSliderFromCode) return;
-                    if (BGMManager.Instance != null) BGMManager.Instance.SetVolume(val);
-                    SyncAudioState();
+                    SoundEffectManager.PlayTapSound();
+                    CloseMenu();
                 });
             }
 
+            WireBgmControls();
+            WireSfxControls();
             RefreshVisibility();
+        }
+
+        private void WireBgmControls()
+        {
+            if (view.bgmMuteButton != null)
+            {
+                view.bgmMuteButton.onClick.AddListener(() =>
+                {
+                    SoundEffectManager.PlayTapSound();
+                    BGMManager.EnsureInstance().ToggleMute();
+                    SyncAudioState();
+                });
+            }
+            if (view.bgmVolDownButton != null)
+            {
+                view.bgmVolDownButton.onClick.AddListener(() =>
+                {
+                    SoundEffectManager.PlayTapSound();
+                    BGMManager.EnsureInstance().DecreaseVolume(0.1f);
+                    SyncAudioState();
+                });
+            }
+            if (view.bgmVolUpButton != null)
+            {
+                view.bgmVolUpButton.onClick.AddListener(() =>
+                {
+                    SoundEffectManager.PlayTapSound();
+                    BGMManager.EnsureInstance().IncreaseVolume(0.1f);
+                    SyncAudioState();
+                });
+            }
+            if (view.bgmVolumeSlider != null)
+            {
+                view.bgmVolumeSlider.onValueChanged.AddListener(val =>
+                {
+                    if (updatingFromCode) return;
+                    BGMManager.EnsureInstance().SetVolume(val);
+                    SyncAudioState();
+                });
+            }
+        }
+
+        private void WireSfxControls()
+        {
+            if (view.sfxMuteButton != null)
+            {
+                view.sfxMuteButton.onClick.AddListener(() =>
+                {
+                    SoundEffectManager sfx = SoundEffectManager.EnsureInstance();
+                    sfx.ToggleMute();
+                    if (!sfx.isMuted) SoundEffectManager.PlayTapSound();
+                    SyncAudioState();
+                });
+            }
+            if (view.sfxVolDownButton != null)
+            {
+                view.sfxVolDownButton.onClick.AddListener(() =>
+                {
+                    SoundEffectManager.EnsureInstance().DecreaseVolume(0.1f);
+                    SoundEffectManager.PlayTapSound();
+                    SyncAudioState();
+                });
+            }
+            if (view.sfxVolUpButton != null)
+            {
+                view.sfxVolUpButton.onClick.AddListener(() =>
+                {
+                    SoundEffectManager.EnsureInstance().IncreaseVolume(0.1f);
+                    SoundEffectManager.PlayTapSound();
+                    SyncAudioState();
+                });
+            }
+            if (view.sfxVolumeSlider != null)
+            {
+                view.sfxVolumeSlider.onValueChanged.AddListener(val =>
+                {
+                    if (updatingFromCode) return;
+                    SoundEffectManager.EnsureInstance().SetVolume(val);
+                    if (Time.unscaledTime - lastSfxPreviewTime >= 0.14f)
+                    {
+                        lastSfxPreviewTime = Time.unscaledTime;
+                        SoundEffectManager.PlayTapSound();
+                    }
+                    SyncAudioState();
+                });
+            }
         }
 
         private void RefreshVisibility()
@@ -152,14 +213,45 @@ namespace TheLastHome
         {
             if (view == null) return;
 
-            bool disabled = BGMManager.GlobalAudioDisabled;
-            bool muted = disabled || (BGMManager.Instance != null && BGMManager.Instance.isMuted);
-            float vol = disabled ? 0f : (BGMManager.Instance != null ? BGMManager.Instance.volume : 0f);
+            BGMManager bgm = BGMManager.EnsureInstance();
+            SyncChannelUI(
+                bgm.isMuted,
+                bgm.volume,
+                view.bgmMuteButton,
+                view.bgmMuteLabel,
+                view.bgmVolDownButton,
+                view.bgmVolUpButton,
+                view.bgmVolumeSlider,
+                view.bgmVolumeValueText
+            );
 
-            if (view.muteToggleButton != null)
+            SoundEffectManager sfx = SoundEffectManager.EnsureInstance();
+            SyncChannelUI(
+                sfx.isMuted,
+                sfx.volume,
+                view.sfxMuteButton,
+                view.sfxMuteLabel,
+                view.sfxVolDownButton,
+                view.sfxVolUpButton,
+                view.sfxVolumeSlider,
+                view.sfxVolumeValueText
+            );
+        }
+
+        private void SyncChannelUI(
+            bool muted,
+            float vol,
+            Button muteButton,
+            Text muteLabel,
+            Button volDownButton,
+            Button volUpButton,
+            Slider volumeSlider,
+            Text volumeValueText)
+        {
+            if (muteButton != null)
             {
-                view.muteToggleButton.interactable = !disabled;
-                Image img = view.muteToggleButton.GetComponent<Image>();
+                muteButton.interactable = true;
+                Image img = muteButton.GetComponent<Image>();
                 if (img != null)
                 {
                     Sprite targetSprite = muted ? view.muteMutedSprite : view.muteActiveSprite;
@@ -167,27 +259,25 @@ namespace TheLastHome
                     img.color = Color.white;
                 }
             }
-            if (view.muteButtonLabel != null)
+            if (muteLabel != null)
             {
-                view.muteButtonLabel.text = disabled
-                    ? view.audioDisabledLabel
-                    : (muted ? view.audioMutedLabel : view.audioActiveLabel);
+                muteLabel.text = muted ? view.audioMutedLabel : view.audioActiveLabel;
             }
-            if (view.volDownButton != null) view.volDownButton.interactable = !disabled;
-            if (view.volUpButton != null) view.volUpButton.interactable = !disabled;
-            if (view.volumeSlider != null)
+            if (volDownButton != null) volDownButton.interactable = true;
+            if (volUpButton != null) volUpButton.interactable = true;
+            if (volumeSlider != null)
             {
-                view.volumeSlider.interactable = !disabled;
-                if (Mathf.Abs(view.volumeSlider.value - vol) > 0.005f)
+                volumeSlider.interactable = true;
+                if (Mathf.Abs(volumeSlider.value - vol) > 0.005f)
                 {
-                    updatingSliderFromCode = true;
-                    view.volumeSlider.value = vol;
-                    updatingSliderFromCode = false;
+                    updatingFromCode = true;
+                    volumeSlider.value = vol;
+                    updatingFromCode = false;
                 }
             }
-            if (view.volumeValueText != null)
+            if (volumeValueText != null)
             {
-                view.volumeValueText.text = $"{Mathf.RoundToInt(vol * 100f)}%";
+                volumeValueText.text = $"{Mathf.RoundToInt(vol * 100f)}%";
             }
         }
     }
