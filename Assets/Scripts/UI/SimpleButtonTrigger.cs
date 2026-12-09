@@ -91,19 +91,23 @@ namespace TheLastHome
             switch (action)
             {
                 case ActionType.LoadScene2:
+                    SoundEffectManager.PlayTapSound();
                     SceneManager.LoadScene(sceneToLoad);
                     break;
 
                 case ActionType.ToggleSettings:
                 case ActionType.ToggleSound:
+                    SoundEffectManager.PlayTapSound();
                     SettingsUI.ToggleMenu();
                     break;
 
                 case ActionType.ToggleGuideAbout:
+                    SoundEffectManager.PlayTapSound();
                     GuideAboutUI.ToggleMenu();
                     break;
 
                 case ActionType.ExitGame:
+                    SoundEffectManager.PlayTapSound();
 #if UNITY_EDITOR
                     UnityEditor.EditorApplication.isPlaying = false;
 #else
@@ -114,6 +118,7 @@ namespace TheLastHome
                 case ActionType.LoadScene:
                     if (!string.IsNullOrEmpty(sceneToLoad))
                     {
+                        SoundEffectManager.PlayTapSound();
                         SceneManager.LoadScene(sceneToLoad);
                     }
                     break;
@@ -124,6 +129,7 @@ namespace TheLastHome
                     break;
 
                 case ActionType.ReturnToLevel1:
+                    SoundEffectManager.PlayTapSound();
                     SceneManager.LoadScene("Level 1");
                     break;
             }

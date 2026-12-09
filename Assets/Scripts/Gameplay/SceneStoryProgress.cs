@@ -357,9 +357,15 @@ namespace TheLastHome
             }
 
             float t = 0f;
+            bool playedCompleteSound = false;
             while (t < 1f)
             {
                 t += Time.deltaTime * 3.5f;
+                if (!playedCompleteSound && t >= 0.35f)
+                {
+                    playedCompleteSound = true;
+                    SoundEffectManager.PlayAllCluesCompleteSound();
+                }
                 float s = Mathf.SmoothStep(0f, 1f, t);
                 nextButtonObject.transform.localScale = nextButtonBaseScale * s;
                 if (companionBirdObject != null)

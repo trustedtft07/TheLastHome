@@ -2450,6 +2450,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e366d8f323bf9864786d304996fa7d89, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  volume: 0.5
+  isMuted: 0
 --- !u!4 &976000003
 Transform:
   m_ObjectHideFlags: 0

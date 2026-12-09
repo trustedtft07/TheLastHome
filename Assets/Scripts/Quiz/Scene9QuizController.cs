@@ -132,6 +132,7 @@ namespace TheLastHome
                 !StorybookUI.IsOverlayMenuOpen &&
                 Input.GetKeyDown(KeyCode.Escape))
             {
+                SoundEffectManager.PlayTapSound();
                 scoringInfoOverlay.SetActive(false);
             }
         }
@@ -140,6 +141,7 @@ namespace TheLastHome
         {
             if (scoringInfoOverlay != null)
             {
+                SoundEffectManager.PlayInfoPopupSound();
                 scoringInfoOverlay.SetActive(true);
             }
         }
@@ -156,6 +158,7 @@ namespace TheLastHome
                 btnReturnHome.onClick.RemoveAllListeners();
                 btnReturnHome.onClick.AddListener(() =>
                 {
+                    SoundEffectManager.PlayTapSound();
                     ResetSharedScore();
                     SceneStoryProgress.ResetProgress();
                     SceneManager.LoadScene(storyStartSceneName);
@@ -172,6 +175,7 @@ namespace TheLastHome
                 btnCloseScoringInfo.onClick.RemoveAllListeners();
                 btnCloseScoringInfo.onClick.AddListener(() =>
                 {
+                    SoundEffectManager.PlayTapSound();
                     if (scoringInfoOverlay != null) scoringInfoOverlay.SetActive(false);
                 });
             }
@@ -180,6 +184,7 @@ namespace TheLastHome
                 btnRetryQuiz.onClick.RemoveAllListeners();
                 btnRetryQuiz.onClick.AddListener(() =>
                 {
+                    SoundEffectManager.PlayTapSound();
                     ResetSharedScore();
                     if (!string.IsNullOrEmpty(nextSceneName)) SceneManager.LoadScene(nextSceneName);
                 });
@@ -201,7 +206,11 @@ namespace TheLastHome
         {
             if (btn == null || string.IsNullOrEmpty(targetScene)) return;
             btn.onClick.RemoveAllListeners();
-            btn.onClick.AddListener(() => SceneManager.LoadScene(targetScene));
+            btn.onClick.AddListener(() =>
+            {
+                SoundEffectManager.PlayTapSound();
+                SceneManager.LoadScene(targetScene);
+            });
         }
 
         private void OnOptionSelected(int chosenIndex)
@@ -241,6 +250,15 @@ namespace TheLastHome
                 {
                     bg.color = new Color(1f, 1f, 1f, 0.72f);
                 }
+            }
+
+            if (isCorrect)
+            {
+                SoundEffectManager.PlayQuizCorrectSound();
+            }
+            else
+            {
+                SoundEffectManager.PlayQuizWrongSound();
             }
 
             ShowFeedback(isCorrect);
@@ -339,6 +357,15 @@ namespace TheLastHome
                 resultMessageText.text = score >= 30
                     ? highScoreMessage
                     : (score >= 20 ? midScoreMessage : lowScoreMessage);
+            }
+
+            if (score < 20)
+            {
+                SoundEffectManager.PlayQuizLowScoreSound();
+            }
+            else
+            {
+                SoundEffectManager.PlayQuizHighScoreSound();
             }
         }
     }

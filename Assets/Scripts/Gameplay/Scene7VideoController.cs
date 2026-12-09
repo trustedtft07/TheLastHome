@@ -42,6 +42,7 @@ namespace TheLastHome
         private int speedIndex = 2;
 
         private VideoPlayer videoPlayer;
+        private AudioSource videoAudioSource;
         private RenderTexture renderTexture;
         private SpriteRenderer polaroidRenderer;
         private RectTransform videoScreenRect;
@@ -87,24 +88,17 @@ namespace TheLastHome
             videoPlayer.targetTexture = renderTexture;
             videoPlayer.isLooping = false;
 
-            if (BGMManager.GlobalAudioDisabled)
-            {
-                videoPlayer.audioOutputMode = VideoAudioOutputMode.None;
-            }
-            else
-            {
 #if UNITY_WEBGL && !UNITY_EDITOR
-                videoPlayer.audioOutputMode = VideoAudioOutputMode.Direct;
+            videoPlayer.audioOutputMode = VideoAudioOutputMode.Direct;
 #else
-                AudioSource videoAudioSource = gameObject.AddComponent<AudioSource>();
-                videoAudioSource.spatialBlend = 0f;
-                videoAudioSource.playOnAwake = false;
-                videoAudioSource.mute = false;
-                videoAudioSource.volume = 1f;
-                videoPlayer.audioOutputMode = VideoAudioOutputMode.AudioSource;
-                videoPlayer.SetTargetAudioSource(0, videoAudioSource);
+            videoAudioSource = gameObject.AddComponent<AudioSource>();
+            videoAudioSource.spatialBlend = 0f;
+            videoAudioSource.playOnAwake = false;
+            videoAudioSource.mute = false;
+            videoAudioSource.volume = 0.8f;
+            videoPlayer.audioOutputMode = VideoAudioOutputMode.AudioSource;
+            videoPlayer.SetTargetAudioSource(0, videoAudioSource);
 #endif
-            }
 
             if (videoClip != null)
             {
@@ -208,6 +202,8 @@ namespace TheLastHome
 
             if (videoPlayer == null) return;
 
+            SyncVideoAudioState();
+
             if (!videoPlayer.isPlaying && !isScrubbing && !nextButtonShown && isPrepared &&
                 videoPlayer.length > 0.5d && videoPlayer.time >= videoPlayer.length - 0.35d)
             {
@@ -219,13 +215,45 @@ namespace TheLastHome
 
         private void OnDestroy()
         {
+            BGMManager.SetVideoPlaying(false);
             if (renderTexture != null) renderTexture.Release();
+        }
+
+        private void SyncVideoAudioState()
+        {
+            if (videoPlayer == null) return;
+
+            BGMManager bgm = BGMManager.Instance;
+            SoundEffectManager sfx = SoundEffectManager.Instance;
+
+            bool bgmMuted = bgm != null && bgm.isMuted;
+            bool sfxMuted = sfx != null && sfx.isMuted;
+            bool muteVideo = bgmMuted && sfxMuted;
+
+            float refVol = !sfxMuted
+                ? (sfx != null ? sfx.volume : 0.5f)
+                : (bgm != null ? bgm.volume : 0.5f);
+            float targetVol = muteVideo ? 0f : Mathf.Clamp01(0.45f + 0.55f * refVol);
+
+            if (videoAudioSource != null)
+            {
+                videoAudioSource.mute = muteVideo;
+                videoAudioSource.volume = targetVol;
+            }
+            else
+            {
+                videoPlayer.SetDirectAudioMute(0, muteVideo);
+                videoPlayer.SetDirectAudioVolume(0, targetVol);
+            }
+
+            BGMManager.SetVideoPlaying(videoPlayer.isPlaying);
         }
 
         public void TogglePlayPause()
         {
             if (videoPlayer == null || !isPrepared) return;
 
+            SoundEffectManager.PlayTapSound();
             if (videoPlayer.isPlaying)
             {
                 videoPlayer.Pause();
@@ -237,12 +265,14 @@ namespace TheLastHome
                 videoPlayer.playbackSpeed = speedSteps[speedIndex];
                 if (playPauseLabel != null) playPauseLabel.text = labelPause;
             }
+            SyncVideoAudioState();
             UpdateStatusUI();
         }
 
         public void Rewind10Seconds()
         {
             if (videoPlayer == null || !isPrepared) return;
+            SoundEffectManager.PlayTapSound();
             videoPlayer.time = Math.Max(0d, videoPlayer.time - 10d);
             UpdateStatusUI();
         }
@@ -250,6 +280,7 @@ namespace TheLastHome
         public void Forward10Seconds()
         {
             if (videoPlayer == null || !isPrepared) return;
+            SoundEffectManager.PlayTapSound();
             double maxTime = Math.Max(0d, videoPlayer.length - 0.1d);
             videoPlayer.time = Math.Min(maxTime, videoPlayer.time + 10d);
             if (videoPlayer.time >= videoPlayer.length - 0.35d) UnlockNextButton();
@@ -258,6 +289,7 @@ namespace TheLastHome
 
         public void CycleSpeed()
         {
+            SoundEffectManager.PlayTapSound();
             speedIndex = (speedIndex + 1) % speedSteps.Length;
             if (videoPlayer != null && videoPlayer.canSetPlaybackSpeed)
             {
@@ -273,10 +305,12 @@ namespace TheLastHome
         public void ReplayVideo()
         {
             if (videoPlayer == null) return;
+            SoundEffectManager.PlayTapSound();
             videoPlayer.time = 0d;
             videoPlayer.playbackSpeed = speedSteps[speedIndex];
             videoPlayer.Play();
             if (playPauseLabel != null) playPauseLabel.text = labelPause;
+            SyncVideoAudioState();
             UpdateStatusUI();
         }
 

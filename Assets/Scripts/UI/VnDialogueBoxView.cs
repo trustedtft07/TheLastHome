@@ -19,6 +19,18 @@ namespace TheLastHome
         public Text advanceHintText;
         public RectTransform advanceArrow;
 
+        [Header("Mode Modal Scroll Narator")]
+        public ScrollRect bodyScrollRect;
+        public RectTransform scrollContentRect;
+        public Image speakerPillImage;
+        public Sprite naratorPillSprite;
+        public Sprite characterPillSprite;
+        public bool autoResizeSpeakerTab = true;
+        public GameObject scrollCueGroup;
+        public RectTransform scrollCueArrow;
+        public Button understoodButton;
+        public Text understoodButtonLabel;
+
         [Header("Teks Default UI")]
         public string defaultSpeakerLabel = "Narator";
         public string continuePromptText = "Ketuk untuk lanjut";
@@ -26,6 +38,7 @@ namespace TheLastHome
         public string replayPromptText = "Ketuk untuk ulangi";
 
         private Vector2 arrowBasePos;
+        private Vector2 scrollCueArrowBasePos;
         private bool basePosInitialized = false;
 
         private void Awake()
@@ -35,9 +48,16 @@ namespace TheLastHome
 
         private void CacheArrowBasePosition()
         {
-            if (basePosInitialized || advanceArrow == null) return;
-            arrowBasePos = advanceArrow.anchoredPosition;
-            basePosInitialized = true;
+            if (basePosInitialized) return;
+            if (advanceArrow != null)
+            {
+                arrowBasePos = advanceArrow.anchoredPosition;
+            }
+            if (scrollCueArrow != null)
+            {
+                scrollCueArrowBasePos = scrollCueArrow.anchoredPosition;
+            }
+            basePosInitialized = advanceArrow != null || scrollCueArrow != null;
         }
 
         public void SetSpeaker(string speaker, bool isCharacter)
@@ -47,19 +67,35 @@ namespace TheLastHome
             {
                 speakerLabel.text = label;
             }
+            if (speakerPillImage != null)
+            {
+                Sprite targetSprite = isCharacter ? characterPillSprite : naratorPillSprite;
+                if (targetSprite != null)
+                {
+                    speakerPillImage.sprite = targetSprite;
+                    speakerPillImage.color = Color.white;
+                }
+            }
             if (speakerTabFill != null)
             {
                 speakerTabFill.color = isCharacter
                     ? StorybookUI.GreenPrimary
                     : new Color(0.45f, 0.25f, 0.11f, 0.96f);
             }
-            if (speakerTabRoot != null)
+            if (speakerTabRoot != null && autoResizeSpeakerTab)
             {
                 float maxTabW = panelRoot != null && panelRoot.rect.width > 300f
-                    ? Mathf.Min(700f, panelRoot.rect.width - 56f)
-                    : 640f;
-                float width = Mathf.Clamp(label.Length * 14.2f + 64f, 200f, maxTabW);
-                speakerTabRoot.sizeDelta = new Vector2(width, 48f);
+                    ? Mathf.Min(780f, panelRoot.rect.width - 56f)
+                    : 680f;
+                float fontSize = speakerLabel != null ? speakerLabel.fontSize : 24f;
+                float minTabW = speakerPillImage != null
+                    ? (fontSize >= 32f ? 344f : 280f)
+                    : (fontSize >= 32f ? 280f : 220f);
+                float tabHeight = speakerTabRoot.sizeDelta.y > 1f ? speakerTabRoot.sizeDelta.y : 48f;
+                float charWidth = Mathf.Max(14.2f, fontSize * 0.60f);
+                float horizontalPad = Mathf.Max(68f, fontSize * 2.1f);
+                float width = Mathf.Clamp(label.Length * charWidth + horizontalPad, minTabW, maxTabW);
+                speakerTabRoot.sizeDelta = new Vector2(width, tabHeight);
             }
         }
 
@@ -75,13 +111,39 @@ namespace TheLastHome
             }
         }
 
+        public void SetScrollPromptState(bool canUnderstand, bool showScrollCue)
+        {
+            if (understoodButton != null)
+            {
+                understoodButton.gameObject.SetActive(canUnderstand);
+                understoodButton.interactable = canUnderstand;
+            }
+            if (scrollCueGroup != null)
+            {
+                scrollCueGroup.SetActive(showScrollCue);
+            }
+        }
+
         public void AnimateAdvanceArrow()
         {
             CacheArrowBasePosition();
             if (advanceArrow == null || advanceCueGroup == null || !advanceCueGroup.activeSelf) return;
 
+            ApplyBobOffset(advanceArrow, arrowBasePos);
+        }
+
+        public void AnimateScrollCueArrow()
+        {
+            CacheArrowBasePosition();
+            if (scrollCueArrow == null || scrollCueGroup == null || !scrollCueGroup.activeSelf) return;
+
+            ApplyBobOffset(scrollCueArrow, scrollCueArrowBasePos);
+        }
+
+        private static void ApplyBobOffset(RectTransform target, Vector2 basePos)
+        {
             float bob = Mathf.Sin(Time.unscaledTime * 5.2f) * 3.5f;
-            advanceArrow.anchoredPosition = arrowBasePos + new Vector2(0f, bob);
+            target.anchoredPosition = basePos + new Vector2(0f, bob);
         }
     }
 }

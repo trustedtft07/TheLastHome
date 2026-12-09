@@ -178,12 +178,14 @@ namespace TheLastHome
 
             if (isTyping)
             {
+                SoundEffectManager.PlayTapSound();
                 CompleteCurrentLine();
                 return;
             }
 
             if (!finishedAllLines && currentLineIndex < customLines.Length - 1)
             {
+                SoundEffectManager.PlayTapSound();
                 ShowLine(currentLineIndex + 1);
             }
         }

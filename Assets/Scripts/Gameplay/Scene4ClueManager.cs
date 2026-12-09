@@ -101,6 +101,13 @@ namespace TheLastHome
 
             completionTriggered = true;
             if (continueButton != null) continueButton.SetActive(true);
+            StartCoroutine(PlayCluesCompleteDelayed());
+        }
+
+        private IEnumerator PlayCluesCompleteDelayed()
+        {
+            yield return new WaitForSecondsRealtime(0.14f);
+            SoundEffectManager.PlayAllCluesCompleteSound();
         }
 
         private void UpdateHUD()

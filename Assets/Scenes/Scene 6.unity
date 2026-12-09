@@ -417,11 +417,11 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 12800000, guid: 718cdf893331e4e458041b6d4ce866ac, type: 3}
-    m_FontSize: 18
+    m_FontSize: 21
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_MinSize: 16
+    m_MaxSize: 24
     m_Alignment: 3
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -735,7 +735,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 28, y: -3}
-  m_SizeDelta: {x: 200, y: 48}
+  m_SizeDelta: {x: 280, y: 72}
   m_Pivot: {x: 0, y: 0}
 --- !u!114 &152768894
 MonoBehaviour:
@@ -1406,8 +1406,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 38, y: 12}
-  m_SizeDelta: {x: 140, y: 28}
+  m_AnchoredPosition: {x: 38, y: 14}
+  m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0, y: 0}
 --- !u!1 &734338986
 GameObject:
@@ -2485,6 +2485,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e366d8f323bf9864786d304996fa7d89, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  volume: 0.5
+  isMuted: 0
 --- !u!4 &976000003
 Transform:
   m_ObjectHideFlags: 0
@@ -3262,17 +3264,17 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 12800000, guid: 718cdf893331e4e458041b6d4ce866ac, type: 3}
-    m_FontSize: 24
+    m_FontSize: 34
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 19
-    m_MaxSize: 27
+    m_MinSize: 24
+    m_MaxSize: 36
     m_Alignment: 0
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
-    m_LineSpacing: 1.15
+    m_LineSpacing: 1.18
   m_Text: 
 --- !u!1 &1277928080
 GameObject:
@@ -3410,11 +3412,11 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 12800000, guid: 718cdf893331e4e458041b6d4ce866ac, type: 3}
-    m_FontSize: 17
+    m_FontSize: 21
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_MinSize: 16
+    m_MaxSize: 24
     m_Alignment: 5
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -3718,11 +3720,11 @@ RectTransform:
   - {fileID: 152768893}
   m_Father: {fileID: 2145077893}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.05, y: 0}
-  m_AnchorMax: {x: 0.95, y: 0}
-  m_AnchoredPosition: {x: 0, y: 22}
-  m_SizeDelta: {x: 0, y: 224}
-  m_Pivot: {x: 0.5, y: 0}
+  m_AnchorMin: {x: 0.05, y: 1}
+  m_AnchorMax: {x: 0.95, y: 1}
+  m_AnchoredPosition: {x: 0, y: -260}
+  m_SizeDelta: {x: 0, y: 196}
+  m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &1393899596
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4133,16 +4135,16 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 12800000, guid: 718cdf893331e4e458041b6d4ce866ac, type: 3}
-    m_FontSize: 23
+    m_FontSize: 38
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 17
-    m_MaxSize: 23
+    m_MinSize: 24
+    m_MaxSize: 40
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
-    m_HorizontalOverflow: 0
-    m_VerticalOverflow: 0
+    m_HorizontalOverflow: 1
+    m_VerticalOverflow: 1
     m_LineSpacing: 1.12
   m_Text: Pablo
 --- !u!114 &1649886287
@@ -4185,7 +4187,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: -40, y: -4}
+  m_SizeDelta: {x: -28, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1677145193
 GameObject:
@@ -4221,8 +4223,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -28, y: 12}
-  m_SizeDelta: {x: 300, y: 28}
+  m_AnchoredPosition: {x: -28, y: 14}
+  m_SizeDelta: {x: 340, y: 30}
   m_Pivot: {x: 1, y: 0}
 --- !u!1 &1746304214
 GameObject:
@@ -4257,8 +4259,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -2, y: 11}
-  m_SizeDelta: {x: -80, y: -66}
+  m_AnchoredPosition: {x: 0, y: 12}
+  m_SizeDelta: {x: -88, y: -68}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1768535715
 GameObject:
@@ -4587,6 +4589,16 @@ MonoBehaviour:
   advanceCueGroup: {fileID: 1677145193}
   advanceHintText: {fileID: 1317664026}
   advanceArrow: {fileID: 1369216135}
+  bodyScrollRect: {fileID: 0}
+  scrollContentRect: {fileID: 0}
+  speakerPillImage: {fileID: 0}
+  naratorPillSprite: {fileID: 0}
+  characterPillSprite: {fileID: 0}
+  autoResizeSpeakerTab: 1
+  scrollCueGroup: {fileID: 0}
+  scrollCueArrow: {fileID: 0}
+  understoodButton: {fileID: 0}
+  understoodButtonLabel: {fileID: 0}
   defaultSpeakerLabel: Narator
   continuePromptText: Ketuk untuk lanjut
   closePromptText: Ketuk untuk tutup
